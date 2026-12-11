@@ -1,0 +1,86 @@
+WEBSITE PORTOFOLIO + PANEL ADMIN
+================================
+
+Website ini punya halaman admin di alamat /admin (contoh: christiankatili.com/admin).
+Di sana kamu bisa mengubah teks, menambah karya film, foto, dan desain, serta upload
+gambar, tanpa menyentuh kode. Setiap kali kamu klik Publish, website otomatis
+diperbarui dalam sekitar 1 menit.
+
+Cara kerjanya: isi website disimpan di file JSON (folder content/) di GitHub.
+Panel admin (Decap CMS) mengubah file itu untukmu, lalu Netlify menayangkan ulang
+websitenya. Semuanya gratis untuk website pribadi.
+
+Isi folder
+----------
+index.html          tampilan website
+js/site.js          kode yang menampilkan isi dari folder content/
+content/*.json      ISI website (diubah lewat /admin)
+admin/              panel admin
+images/uploads/     tempat gambar yang kamu upload lewat admin
+netlify.toml        pengaturan untuk Netlify
+
+Catatan: kalau index.html dibuka langsung dengan klik dua kali di komputer, isinya
+tidak muncul. Itu normal. Isi baru tampil setelah websitenya online di Netlify.
+
+
+LANGKAH 1 - Buat akun GitHub
+----------------------------
+1. Buka github.com/signup dan buat akun gratis.
+2. Klik tombol "New" (atau tanda + di kanan atas, lalu "New repository").
+3. Nama repository: portfolio. Pilih Public atau Private (dua-duanya bisa).
+4. Centang "Add a README file", lalu klik "Create repository".
+
+LANGKAH 2 - Upload file website ke GitHub
+-----------------------------------------
+1. Ekstrak file zip ini dulu.
+2. Di halaman repository, klik "Add file" > "Upload files".
+3. Buka folder hasil ekstrak, pilih SEMUA isi di dalamnya (index.html, admin, content,
+   images, js, netlify.toml), lalu seret ke halaman GitHub.
+   Penting: yang diseret adalah isi foldernya, bukan foldernya sendiri.
+4. Klik "Commit changes".
+
+LANGKAH 3 - Online-kan dengan Netlify
+-------------------------------------
+1. Buka app.netlify.com dan daftar memakai akun GitHub tadi.
+2. Pilih "Add new project" > "Import an existing project" > GitHub.
+3. Izinkan Netlify mengakses GitHub, lalu pilih repository "portfolio".
+4. Biarkan pengaturan bawaan (branch: main), lalu klik Deploy.
+5. Setelah selesai, kamu dapat alamat sementara, misalnya nama-acak.netlify.app.
+
+LANGKAH 4 - Nyalakan login untuk panel admin
+--------------------------------------------
+Di Netlify, buka project kamu:
+1. Cari menu Identity, lalu klik "Enable Identity".
+2. Di pengaturan Identity, ubah Registration menjadi "Invite only",
+   supaya hanya kamu yang bisa masuk.
+3. Di bagian Services, cari "Git Gateway" dan klik "Enable Git Gateway".
+4. Kembali ke tab Identity, klik "Invite users", lalu masukkan email kamu.
+5. Buka email undangan dari Netlify, klik linknya, lalu buat password.
+   Kamu akan diarahkan ke halaman /admin.
+
+Nama menu Netlify bisa sedikit berbeda dari panduan ini. Ikuti yang ada di layar.
+
+LANGKAH 5 - Mengubah isi website
+--------------------------------
+1. Buka alamat-websitemu/admin dan login.
+2. Pilih bagian yang mau diubah:
+   - Profile, about and contact : judul, perkenalan, foto, angka, about me,
+     keahlian, pengalaman, pendidikan, email, LinkedIn, WhatsApp
+   - Film and video : karya video. Isi link YouTube, maka gambar cuplikan
+     otomatis diambil dari YouTube kalau kamu tidak upload gambar.
+   - Photography : galeri foto (foto pertama tampil paling besar)
+   - Design : proyek desain
+3. Untuk menambah item, klik "Add" di daftar. Untuk mengubah urutan, seret itemnya.
+4. Klik "Publish". Tunggu sekitar 1 menit, lalu muat ulang websitenya.
+
+Tips gambar: kompres dulu (misalnya di squoosh.app) supaya website cepat dibuka.
+Ukuran saran: foto profil 1200 x 1500 px, cuplikan film 1280 x 720 px,
+cover desain 1080 x 1350 px.
+
+LANGKAH 6 - Sambungkan domain sendiri
+-------------------------------------
+1. Beli domain (misalnya christiankatili.com).
+2. Di Netlify: Domain management > Add a domain, lalu ikuti petunjuknya untuk
+   mengubah DNS di tempat kamu membeli domain.
+3. Tunggu beberapa jam sampai aktif. HTTPS dipasang otomatis.
+Setelah itu panel admin bisa dibuka di christiankatili.com/admin.

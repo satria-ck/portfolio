@@ -1,0 +1,10 @@
+{
+  "title": "Design",
+  "note": "Social media, print and campaign design",
+  "items": [
+    { "title": "[Project name 1]", "description": "[Type of work, e.g. Instagram carousel, poster, key visual]", "link": "", "image": "" },
+    { "title": "[Project name 2]", "description": "[Type of work]", "link": "", "image": "" },
+    { "title": "[Project name 3]", "description": "[Type of work]", "link": "", "image": "" },
+    { "title": "[Project name 4]", "description": "[Type of work]", "link": "", "image": "" }
+  ]
+}

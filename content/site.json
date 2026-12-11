@@ -1,0 +1,84 @@
+{
+  "theme": "light",
+  "name": "Christian Katili",
+  "eyebrow": "Video producer · Content creator · Bandung, Indonesia",
+  "headline": "Stories that help people talk about Jesus.",
+  "intro": "I've made films, podcasts and social content with Christian Vision since 2015, from the first idea to the final colour grade. I work closely with pastors and churches so the content gets used where it matters.",
+  "portrait": "",
+  "youtube_channel": "https://www.youtube.com/@yesHEisindo",
+  "stats": [
+    {
+      "value": "28.5M",
+      "label": "views on the yesHEis Indonesia channel"
+    },
+    {
+      "value": "415K",
+      "label": "subscribers"
+    },
+    {
+      "value": "37",
+      "label": "podcast episodes with pastors and partners"
+    },
+    {
+      "value": "11 yrs",
+      "label": "at Christian Vision"
+    }
+  ],
+  "about": [
+    {
+      "text": "I joined Christian Vision in 2015. At our Bandung office I've been responsible for all video content and communication design, end to end: concept, script, shoot, edit, colour grade and the graphics that go with it."
+    },
+    {
+      "text": "Through yesHEis Indonesia I built relationships with pastors and church networks across Indonesia, and made content churches can pick up and use. I've led video production projects since 2018."
+    },
+    {
+      "text": "I also hold a degree in Informatics Engineering, so I'm comfortable on the technical side of production and digital tools, including AI tools that speed up the workflow."
+    }
+  ],
+  "skills": [
+    {
+      "title": "Video production",
+      "text": "Short films, testimony stories, podcasts and social video. Leading crews and projects since 2018."
+    },
+    {
+      "title": "Editing and colour",
+      "text": "Advanced editing and certified DaVinci Resolve colour grading."
+    },
+    {
+      "title": "Photography and design",
+      "text": "Nationally certified photographer. Advanced Photoshop, carousels and communication design."
+    },
+    {
+      "title": "Church partnerships",
+      "text": "Working with pastors and ministry partners to make content churches actually use."
+    }
+  ],
+  "experience": [
+    {
+      "period": "2015 – present",
+      "title": "[Your job title], Christian Vision",
+      "place": "yesHEis Indonesia · Bandung"
+    }
+  ],
+  "education": [
+    {
+      "title": "Bachelor of Informatics Engineering",
+      "detail": "[University] · [Year]"
+    },
+    {
+      "title": "Certified photographer (national)",
+      "detail": "[Issuer] · [Year]"
+    },
+    {
+      "title": "DaVinci Resolve colour grading",
+      "detail": "[Issuer] · [Year]"
+    }
+  ],
+  "contact_title": "Let's make something together.",
+  "contact_text": "Open to roles in video, content and production.",
+  "email": "your-email@example.com",
+  "linkedin": "",
+  "whatsapp": "",
+  "instagram": "",
+  "footer": "© 2026 Christian Katili · Bandung, Indonesia"
+}

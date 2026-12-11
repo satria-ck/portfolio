@@ -1,0 +1,120 @@
+backend:
+  name: git-gateway
+  branch: main
+
+locale: en
+site_url: /
+display_url: /
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: website
+    label: Website
+    files:
+      - name: site
+        label: Profile, about and contact
+        file: content/site.json
+        format: json
+        fields:
+          - { name: theme, label: Colour theme, widget: select, options: [{ label: "Light", value: "light" }, { label: "Dark", value: "dark" }], default: light }
+          - { name: name, label: Name, widget: string }
+          - { name: eyebrow, label: Line above the headline, widget: string }
+          - { name: headline, label: Headline, widget: string }
+          - { name: intro, label: Intro, widget: text }
+          - { name: portrait, label: Portrait photo (4:5), widget: image, required: false }
+          - { name: youtube_channel, label: YouTube channel link, widget: string, required: false }
+          - name: stats
+            label: Highlights (numbers)
+            widget: list
+            summary: "{{fields.value}} {{fields.label}}"
+            fields:
+              - { name: value, label: Number, widget: string }
+              - { name: label, label: Label, widget: string }
+          - name: about
+            label: About me (paragraphs)
+            widget: list
+            summary: "{{fields.text}}"
+            fields:
+              - { name: text, label: Paragraph, widget: text }
+          - name: skills
+            label: What I do
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: text, label: Description, widget: text }
+          - name: experience
+            label: Experience
+            widget: list
+            summary: "{{fields.period}} {{fields.title}}"
+            fields:
+              - { name: period, label: Period, widget: string, hint: "e.g. 2015 – present" }
+              - { name: title, label: Role and organisation, widget: string }
+              - { name: place, label: Team and city, widget: string, required: false }
+          - name: education
+            label: Education and certificates
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: detail, label: Institution and year, widget: string, required: false }
+          - { name: contact_title, label: Contact heading, widget: string }
+          - { name: contact_text, label: Contact text, widget: string }
+          - { name: email, label: Email, widget: string, required: false }
+          - { name: linkedin, label: LinkedIn link, widget: string, required: false, hint: "Full link, e.g. https://www.linkedin.com/in/your-name" }
+          - { name: whatsapp, label: WhatsApp number, widget: string, required: false, hint: "Numbers only, starting with 62, e.g. 6281234567890" }
+          - { name: instagram, label: Instagram link, widget: string, required: false }
+          - { name: footer, label: Footer text, widget: string }
+
+      - name: film
+        label: Film and video
+        file: content/film.json
+        format: json
+        fields:
+          - { name: title, label: Section title, widget: string }
+          - { name: note, label: Small note, widget: string, required: false }
+          - name: items
+            label: Works
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Title, widget: string }
+              - { name: meta, label: Views or detail, widget: string, required: false, hint: "e.g. 3.9M views" }
+              - { name: description, label: Description, widget: string, required: false }
+              - { name: link, label: YouTube link, widget: string, required: false, hint: "If you leave the image empty, the YouTube thumbnail is used" }
+              - { name: image, label: Image (16:9), widget: image, required: false }
+
+      - name: photos
+        label: Photography
+        file: content/photos.json
+        format: json
+        fields:
+          - { name: title, label: Section title, widget: string }
+          - { name: note, label: Small note, widget: string, required: false }
+          - name: items
+            label: Photos
+            widget: list
+            summary: "{{fields.caption}}"
+            hint: "The first photo is shown largest."
+            fields:
+              - { name: image, label: Photo, widget: image, required: false }
+              - { name: caption, label: Caption, widget: string, required: false }
+              - { name: alt, label: Short description for screen readers, widget: string, required: false }
+
+      - name: design
+        label: Design
+        file: content/design.json
+        format: json
+        fields:
+          - { name: title, label: Section title, widget: string }
+          - { name: note, label: Small note, widget: string, required: false }
+          - name: items
+            label: Projects
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Project name, widget: string }
+              - { name: description, label: Type of work, widget: string, required: false }
+              - { name: link, label: Link (Instagram, Behance), widget: string, required: false }
+              - { name: image, label: Cover (4:5), widget: image, required: false }
