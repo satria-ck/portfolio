@@ -55,6 +55,7 @@ collections:
               - { name: period, label: Period, widget: string, hint: "e.g. 2015 – present" }
               - { name: title, label: Role and organisation, widget: string }
               - { name: place, label: Team and city, widget: string, required: false }
+              - { name: logo, label: Logo (optional), widget: image, required: false, hint: "Square logo, at least 200 × 200 px, PNG with a transparent background. Leave empty to show an icon." }
           - name: education
             label: Education and certificates
             widget: list
@@ -62,6 +63,7 @@ collections:
             fields:
               - { name: title, label: Title, widget: string }
               - { name: detail, label: Institution and year, widget: string, required: false }
+              - { name: logo, label: Logo (optional), widget: image, required: false, hint: "Square logo, at least 200 × 200 px, PNG with a transparent background. Leave empty to show an icon." }
           - { name: contact_title, label: Contact heading, widget: string }
           - { name: contact_text, label: Contact text, widget: string }
           - { name: email, label: Email, widget: string, required: false }

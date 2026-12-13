@@ -110,6 +110,11 @@ a.work:hover .design-cover{transform:translateY(-3px)}
 .cv > div{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:20px}
 .cv h2{font-family:var(--display);font-size:32px}
 .item{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;gap:6px}
+.item.has-icon{flex-direction:row;align-items:flex-start;gap:16px}
+.item-text{display:flex;flex-direction:column;gap:6px;min-width:0}
+.item-icon{flex:none;width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--accent);color:var(--ink);overflow:hidden}
+.item-icon.has-logo{background:var(--card);border:1px solid var(--line)}
+.item-icon img{width:100%;height:100%;object-fit:contain;padding:6px}
 .item .when{color:var(--accent-text);font-size:14px;font-weight:600}
 .item .what{font-size:19px;font-weight:600}
 .item .where{color:var(--muted);font-size:15px}

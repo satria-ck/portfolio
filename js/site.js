@@ -46,6 +46,33 @@
     );
   }
 
+
+  // Line icons for the experience and education lists.
+  var ICONS = {
+    work: '<path d="M4 8h16v11H4z"/><path d="M9 8V6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/><path d="M4 13h16"/>',
+    degree: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 1.5 4 2 6 2s4-.5 6-2v-5"/><path d="M22 9v6"/>',
+    camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+    colour: '<circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="14" r="5"/>',
+    award: '<circle cx="12" cy="9" r="5"/><path d="M8.5 13l-1.5 8 5-3 5 3-1.5-8"/>'
+  };
+
+  function itemIcon(item, kind) {
+    var logo = String(item.logo || "").trim();
+    if (logo) {
+      return '<span class="item-icon has-logo"><img src="' + esc(logo) + '" alt="" loading="lazy" onerror="this.remove()"></span>';
+    }
+    var name = "award";
+    var text = (item.title || "").toLowerCase();
+    if (kind === "work") name = "work";
+    else if (/bachelor|degree|sarjana|master|diploma|university|universitas/.test(text)) name = "degree";
+    else if (/photo|foto/.test(text)) name = "camera";
+    else if (/colou?r|davinci|grading/.test(text)) name = "colour";
+    return (
+      '<span class="item-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" ' +
+      'stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + ICONS[name] + "</svg></span>"
+    );
+  }
+
   function load(name) {
     return fetch("content/" + name + ".json", { cache: "no-store" }).then(function (r) {
       if (!r.ok) throw new Error(name + " " + r.status);
@@ -201,25 +228,26 @@
         "</div></div></section>"
     );
 
-    // Experience and education
+    // Experience and education, each item with a logo or a fitting icon
     parts.push(
       '<section class="wrap section cv" aria-label="Experience and education">' +
         "<div data-reveal><h2>Experience</h2>" +
         (site.experience || []).map(function (e) {
           return (
-            '<div class="item">' +
+            '<div class="item has-icon">' + itemIcon(e, "work") + '<div class="item-text">' +
             (e.period ? '<div class="when">' + esc(e.period) + "</div>" : "") +
             '<div class="what">' + esc(e.title) + "</div>" +
             (e.place ? '<div class="where">' + esc(e.place) + "</div>" : "") +
-            "</div>"
+            "</div></div>"
           );
         }).join("") +
         "</div><div data-reveal><h2>Education and certificates</h2>" +
         (site.education || []).map(function (e) {
           return (
-            '<div class="item"><div class="what">' + esc(e.title) + "</div>" +
+            '<div class="item has-icon">' + itemIcon(e, "edu") + '<div class="item-text">' +
+            '<div class="what">' + esc(e.title) + "</div>" +
             (e.detail ? '<div class="where">' + esc(e.detail) + "</div>" : "") +
-            "</div>"
+            "</div></div>"
           );
         }).join("") +
         "</div></section>"
