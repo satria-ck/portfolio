@@ -1,5 +1,6 @@
 backend:
-  name: git-gateway
+  name: github
+  repo: satria-ck/portfolio
   branch: main
 
 locale: en

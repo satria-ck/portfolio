@@ -199,7 +199,6 @@ header.site.scrolled{box-shadow:0 6px 24px rgba(26,25,22,.08)}
 .empty{color:var(--muted);font-size:15px}
 .loading{padding:120px 32px;text-align:center;color:var(--muted)}
 </style>
-<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -226,15 +225,5 @@ header.site.scrolled{box-shadow:0 6px 24px rgba(26,25,22,.08)}
 
 <noscript><p class="wrap">This site needs JavaScript to show its content.</p></noscript>
 <script src="js/site.js"></script>
-<script>
-  // Sends people who open an invite or password-reset link to the admin page.
-  if (window.netlifyIdentity) {
-    window.netlifyIdentity.on("init", function (user) {
-      if (!user) {
-        window.netlifyIdentity.on("login", function () { document.location.href = "/admin/"; });
-      }
-    });
-  }
-</script>
 </body>
 </html>
