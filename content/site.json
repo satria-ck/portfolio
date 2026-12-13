@@ -1,13 +1,13 @@
 {
   "theme": "light",
   "name": "Christian Katili",
-  "eyebrow": "Video producer · Content creator · Bandung, Indonesia",
+  "eyebrow": "Videographer · Content producer · Bandung, Indonesia",
   "headline": "Stories that help people talk about Jesus.",
-  "intro": "I've made films, podcasts and social content with Christian Vision since 2015, from the first idea to the final colour grade. I work closely with pastors and churches so the content gets used where it matters.",
+  "intro": "Videographer and content producer with 10+ years in faith-based media, marketing and brand content. I take a story from the first idea to the final colour grade, and I work closely with pastors and churches so the content gets used where it matters.",
   "hero_video": "",
   "hero_youtube": "https://youtu.be/7LzFFQe0jwU",
   "hero_poster": "",
-  "portrait": "",
+  "portrait": "/images/uploads/portrait.jpg",
   "youtube_channel": "https://www.youtube.com/@yesHEisindo",
   "stats": [
     {
@@ -23,49 +23,49 @@
       "label": "podcast episodes with pastors and partners"
     },
     {
-      "value": "11 yrs",
-      "label": "at Christian Vision"
+      "value": "10+ yrs",
+      "label": "in content, marketing and video"
     }
   ],
   "about": [
     {
-      "text": "I joined Christian Vision in 2015. At our Bandung office I've been responsible for all video content and communication design, end to end: concept, script, shoot, edit, colour grade and the graphics that go with it."
+      "text": "I'm a videographer and content producer based in Bandung. Most of my career has been with Christian Vision, where I've worked in marketing, content and video since 2015, most recently as Videographer on the yesHEis content team."
     },
     {
-      "text": "Through yesHEis Indonesia I built relationships with pastors and church networks across Indonesia, and made content churches can pick up and use. I've led video production projects since 2018."
+      "text": "I handle a project end to end: concept, script, shoot, edit, colour grade and the graphics that go with it. For yesHEis Indonesia I've produced short films, testimony stories and a 37-episode podcast, and built relationships with pastors and church networks across Indonesia."
     },
     {
-      "text": "I also hold a degree in Informatics Engineering, so I'm comfortable on the technical side of production and digital tools, including AI tools that speed up the workflow."
+      "text": "Outside CV I've led content for a beauty brand in Jakarta and marketing for a coffee shop in Bandung, so I know how to make content that sells as well as content that inspires. A degree in Informatics Engineering keeps me at home on the technical side, including AI tools that speed up the workflow."
     }
   ],
   "skills": [
     {
       "title": "Video production",
-      "text": "Short films, testimony stories, podcasts and social video. Leading crews and projects since 2018."
+      "text": "Short films, testimony stories, podcasts and social video, from concept and script to shoot and edit. Leading projects and crews since 2018."
     },
     {
       "title": "Editing and colour",
-      "text": "Advanced editing and certified DaVinci Resolve colour grading."
+      "text": "Advanced editing and colour grading. Intermediate DaVinci Resolve Colorist, certified by Blackmagic Design."
     },
     {
       "title": "Photography and design",
-      "text": "Nationally certified photographer. Advanced Photoshop, carousels and communication design."
+      "text": "Certified photographer. Advanced Photoshop, social carousels, key visuals and communication design."
     },
     {
-      "title": "Church partnerships",
-      "text": "Working with pastors and ministry partners to make content churches actually use."
+      "title": "Marketing and church partnerships",
+      "text": "Content that drives results for brands, and content pastors and churches actually use."
     }
   ],
   "experience": [
     {
       "period": "2024 – 2026",
       "title": "Videographer, Christian Vision",
-      "place": "yesHEis Indonesia · Bandung"
+      "place": "yesHEis Content Team · Bandung"
     },
     {
       "period": "Apr 2022 – 2024",
-      "title": "Content Specialist",
-      "place": ""
+      "title": "Content Specialist, Christian Vision",
+      "place": "Bandung"
     },
     {
       "period": "2021 – Mar 2022",
