@@ -1,0 +1,7 @@
+.git
+.github
+wrangler.jsonc
+.assetsignore
+netlify.toml
+PANDUAN.txt
+node_modules
