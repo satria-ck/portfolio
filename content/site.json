@@ -58,23 +58,48 @@
   ],
   "experience": [
     {
-      "period": "2015 – present",
-      "title": "[Your job title], Christian Vision",
+      "period": "2024 – 2026",
+      "title": "Videographer, Christian Vision",
       "place": "yesHEis Indonesia · Bandung"
+    },
+    {
+      "period": "Apr 2022 – 2024",
+      "title": "Content Specialist",
+      "place": ""
+    },
+    {
+      "period": "2021 – Mar 2022",
+      "title": "Marketing Manager, Seru! Coffee Shop",
+      "place": "Bandung"
+    },
+    {
+      "period": "2020 – 2021",
+      "title": "Content Manager, Harlette Beauty",
+      "place": "Jakarta"
+    },
+    {
+      "period": "2018 – 2020",
+      "title": "Content Specialist, Christian Vision",
+      "place": "Bandung"
+    },
+    {
+      "period": "2015 – 2018",
+      "title": "Marketing Specialist, Christian Vision",
+      "place": "Bandung"
     }
   ],
   "education": [
     {
       "title": "Bachelor of Informatics Engineering",
-      "detail": "[University] · [Year]"
+      "detail": "Sangga Buana University, Bandung · 2013"
     },
     {
-      "title": "Certified photographer (national)",
-      "detail": "[Issuer] · [Year]"
+      "title": "Certified photographer",
+      "detail": "Indonesian Professional Photography Association · 2015"
     },
     {
-      "title": "DaVinci Resolve colour grading",
-      "detail": "[Issuer] · [Year]"
+      "title": "Intermediate DaVinci Resolve Colorist",
+      "detail": "Blackmagic Design Indonesia · 2018"
     }
   ],
   "contact_title": "Let's make something together.",
