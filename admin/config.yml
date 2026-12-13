@@ -22,6 +22,9 @@ collections:
           - { name: eyebrow, label: Line above the headline, widget: string }
           - { name: headline, label: Headline, widget: string }
           - { name: intro, label: Intro, widget: text }
+          - { name: hero_video, label: Banner video (MP4), widget: file, required: false, hint: "Short muted loop, 10–20 seconds, under 10 MB. Leave empty to show the portrait layout." }
+          - { name: hero_youtube, label: Banner video from YouTube (link), widget: string, required: false, hint: "Used when the MP4 field is empty. Paste a YouTube link, e.g. your director's reel." }
+          - { name: hero_poster, label: Banner still image, widget: image, required: false, hint: "Shown while the video loads and for visitors who turn off motion. 1920 × 1080 px." }
           - { name: portrait, label: Portrait photo (4:5), widget: image, required: false }
           - { name: youtube_channel, label: YouTube channel link, widget: string, required: false }
           - name: stats

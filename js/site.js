@@ -40,7 +40,7 @@
 
   function head(title, note) {
     return (
-      '<div class="section-head"><h2 class="title">' + esc(title) + "</h2>" +
+      '<div class="section-head" data-reveal><h2 class="title">' + esc(title) + "</h2>" +
       (note ? '<p class="note">' + esc(note) + "</p>" : "") +
       "</div>"
     );
@@ -64,18 +64,48 @@
 
     var channel = safeUrl(site.youtube_channel);
 
-    // Hero
-    parts.push(
-      '<section id="top" class="wrap hero"><div class="hero-text">' +
+    // Hero: a full-width video banner when a reel is set, otherwise text + portrait.
+    var video = String(site.hero_video || "").trim();
+    var ytId = video ? "" : youtubeId(site.hero_youtube);
+    var heroText =
+      '<div class="hero-text" data-reveal>' +
         '<div class="eyebrow">' + esc(site.eyebrow) + "</div>" +
         "<h1>" + esc(site.headline) + "</h1>" +
         '<p class="lead">' + esc(site.intro) + "</p>" +
         '<div class="actions"><a class="btn btn-primary" href="#work">See my work</a>' +
         (channel ? '<a class="btn btn-ghost" href="' + esc(channel) + '"' + external(channel) + ">Watch on YouTube</a>" : "") +
-        "</div></div>" +
-        media("portrait", "Portrait photo", site.portrait, "Portrait of " + (site.name || "")) +
-      "</section>"
-    );
+        "</div></div>";
+    if (ytId) {
+      var poster = site.hero_poster || "https://img.youtube.com/vi/" + ytId + "/maxresdefault.jpg";
+      var params = "autoplay=1&mute=1&loop=1&playlist=" + ytId +
+        "&controls=0&playsinline=1&rel=0&disablekb=1&iv_load_policy=3&modestbranding=1";
+      parts.push(
+        '<section id="top" class="hero-video" style="background-image:url(' + "'" + esc(poster) + "'" + ')">' +
+          '<iframe class="hero-yt" src="https://www.youtube-nocookie.com/embed/' + ytId + "?" + params + '"' +
+          ' title="Showreel" tabindex="-1" aria-hidden="true" allow="autoplay; encrypted-media" frameborder="0"></iframe>' +
+          '<div class="hero-shade"></div>' +
+          '<div class="wrap hero-inner">' + heroText + "</div>" +
+          '<a class="scroll-cue" href="#work" aria-label="Scroll to my work"><span></span></a>' +
+        "</section>"
+      );
+    } else if (video) {
+      parts.push(
+        '<section id="top" class="hero-video">' +
+          '<video class="hero-bg" autoplay muted loop playsinline preload="metadata"' +
+          (site.hero_poster ? ' poster="' + esc(site.hero_poster) + '"' : "") +
+          ' aria-hidden="true"><source src="' + esc(video) + '" type="video/mp4"></video>' +
+          '<div class="hero-shade"></div>' +
+          '<div class="wrap hero-inner">' + heroText + "</div>" +
+          '<a class="scroll-cue" href="#work" aria-label="Scroll to my work"><span></span></a>' +
+        "</section>"
+      );
+    } else {
+      parts.push(
+        '<section id="top" class="wrap hero">' + heroText +
+          media("portrait", "Portrait photo", site.portrait, "Portrait of " + (site.name || "")) +
+        "</section>"
+      );
+    }
 
     // Highlights
     var stats = site.stats || [];
@@ -83,7 +113,7 @@
       parts.push(
         '<section class="stats" aria-label="Highlights"><div class="wrap">' +
           stats.map(function (s) {
-            return '<div class="stat"><b>' + esc(s.value) + "</b><span>" + esc(s.label) + "</span></div>";
+            return '<div class="stat" data-reveal><b data-count="' + esc(s.value) + '">' + esc(s.value) + "</b><span>" + esc(s.label) + "</span></div>";
           }).join("") +
         "</div></section>"
       );
@@ -104,8 +134,8 @@
             (w.meta ? '<span class="views">' + esc(w.meta) + "</span>" : "") + "</div>" +
             (w.description ? "<p>" + esc(w.description) + "</p>" : "");
           return link
-            ? '<a class="work" href="' + esc(link) + '"' + external(link) + ">" + inner + "</a>"
-            : '<div class="work">' + inner + "</div>";
+            ? '<a class="work" data-reveal href="' + esc(link) + '"' + external(link) + ">" + inner + "</a>"
+            : '<div class="work" data-reveal>' + inner + "</div>";
         }).join("") +
         "</div>" +
         (channel ? '<a class="btn btn-ghost more" href="' + esc(channel) + '"' + external(channel) + ">Watch more on YouTube</a>" : "") +
@@ -120,7 +150,7 @@
           '<div class="gallery">' +
           shots.map(function (p, i) {
             return (
-              '<figure class="media shot' + (i === 0 ? " shot-big" : "") + '">Photo' +
+              '<figure class="media shot' + (i === 0 ? " shot-big" : "") + '" data-reveal>Photo' +
               (p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.alt || p.caption || "") + '" loading="lazy" onerror="this.remove()">' : "") +
               (p.caption ? "<figcaption>" + esc(p.caption) + "</figcaption>" : "") +
               "</figure>"
@@ -143,17 +173,19 @@
               "<h3>" + esc(d.title) + "</h3>" +
               (d.description ? "<p>" + esc(d.description) + "</p>" : "");
             return link
-              ? '<a class="work" href="' + esc(link) + '"' + external(link) + ">" + inner + "</a>"
-              : '<div class="work">' + inner + "</div>";
+              ? '<a class="work" data-reveal href="' + esc(link) + '"' + external(link) + ">" + inner + "</a>"
+              : '<div class="work" data-reveal>' + inner + "</div>";
           }).join("") +
         "</div></section>"
       );
     }
 
-    // About
+    // About (shows the portrait here when the hero is a video banner)
     parts.push(
-      '<section id="about" class="wrap section about"><div><h2 class="title">About me</h2></div>' +
-        '<div class="about-body">' +
+      '<section id="about" class="wrap section about"><div class="about-side" data-reveal><h2 class="title">About me</h2>' +
+        ((video || ytId) && site.portrait ? media("portrait portrait-about", "Portrait photo", site.portrait, "Portrait of " + (site.name || "")) : "") +
+        "</div>" +
+        '<div class="about-body" data-reveal>' +
         (site.about || []).map(function (p) { return "<p>" + esc(p.text) + "</p>"; }).join("") +
         "</div></section>"
     );
@@ -161,10 +193,10 @@
     // Skills
     parts.push(
       '<section id="skills" class="skills"><div class="wrap section">' +
-        '<div class="section-head"><h2 class="title">What I do</h2></div>' +
+        '<div class="section-head" data-reveal><h2 class="title">What I do</h2></div>' +
         '<div class="grid-skills">' +
         (site.skills || []).map(function (s) {
-          return '<div class="skill"><h3>' + esc(s.title) + "</h3><p>" + esc(s.text) + "</p></div>";
+          return '<div class="skill" data-reveal><h3>' + esc(s.title) + "</h3><p>" + esc(s.text) + "</p></div>";
         }).join("") +
         "</div></div></section>"
     );
@@ -172,7 +204,7 @@
     // Experience and education
     parts.push(
       '<section class="wrap section cv" aria-label="Experience and education">' +
-        "<div><h2>Experience</h2>" +
+        "<div data-reveal><h2>Experience</h2>" +
         (site.experience || []).map(function (e) {
           return (
             '<div class="item">' +
@@ -182,7 +214,7 @@
             "</div>"
           );
         }).join("") +
-        "</div><div><h2>Education and certificates</h2>" +
+        "</div><div data-reveal><h2>Education and certificates</h2>" +
         (site.education || []).map(function (e) {
           return (
             '<div class="item"><div class="what">' + esc(e.title) + "</div>" +
@@ -204,7 +236,7 @@
     if (ig) links.push([ig, "Instagram"]);
 
     parts.push(
-      '<section id="contact" class="wrap" style="padding-bottom:88px"><div class="contact-box">' +
+      '<section id="contact" class="wrap" style="padding-bottom:88px"><div class="contact-box" data-reveal>' +
         "<div><h2>" + esc(site.contact_title) + "</h2><p>" + esc(site.contact_text) + "</p></div>" +
         '<ul class="contact-links">' +
         links.map(function (l) {
@@ -215,12 +247,96 @@
 
     document.getElementById("main").innerHTML = parts.join("\n");
     document.getElementById("footer").textContent = site.footer || "";
+    setupMotion();
 
     // Jump to the section in the address bar, now that it exists.
     if (location.hash) {
       var target = document.getElementById(location.hash.slice(1));
       if (target) target.scrollIntoView();
     }
+  }
+
+
+  // ---------- Motion: scroll reveals, count-up numbers, hero parallax ----------
+  function setupMotion() {
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var root = document.documentElement;
+    var header = document.querySelector("header.site");
+    var heroVideo = document.querySelector(".hero-bg");
+    var heroInner = document.querySelector(".hero-inner");
+
+    // Header gets a shadow once the page scrolls; it turns solid over the video banner.
+    function onScroll() {
+      var y = window.scrollY || window.pageYOffset;
+      if (header) header.classList.toggle("scrolled", y > 8);
+      if (!reduce && heroInner && y < window.innerHeight) {
+        heroInner.style.transform = "translateY(" + y * 0.25 + "px)";
+        heroInner.style.opacity = String(Math.max(0, 1 - y / (window.innerHeight * 0.7)));
+        if (heroVideo) heroVideo.style.transform = "scale(" + (1 + y / 4000) + ")";
+      }
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    if (reduce) {
+      if (heroVideo) { heroVideo.removeAttribute("autoplay"); heroVideo.pause(); }
+      return;
+    }
+
+    root.classList.add("motion");
+
+    // Stagger items that sit in the same grid.
+    document.querySelectorAll("[data-reveal]").forEach(function (el) {
+      var parent = el.parentElement;
+      if (!parent) return;
+      var siblings = Array.prototype.filter.call(parent.children, function (c) { return c.hasAttribute("data-reveal"); });
+      var i = siblings.indexOf(el);
+      if (siblings.length > 1 && i > 0) el.style.transitionDelay = Math.min(i, 6) * 80 + "ms";
+    });
+
+    if (!("IntersectionObserver" in window)) {
+      document.querySelectorAll("[data-reveal]").forEach(function (el) { el.classList.add("in"); });
+      return;
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("in");
+        var num = e.target.querySelector("[data-count]");
+        if (num) countUp(num);
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+    document.querySelectorAll("[data-reveal]").forEach(function (el) { io.observe(el); });
+
+    // Pause the banner video while it is off screen, to save battery and data.
+    if (heroVideo) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { var p = heroVideo.play(); if (p && p.catch) p.catch(function () {}); }
+          else heroVideo.pause();
+        });
+      }).observe(heroVideo);
+    }
+  }
+
+  // Counts "28.5M", "415K", "37" or "11 yrs" up from zero, keeping the suffix.
+  function countUp(el) {
+    var raw = el.getAttribute("data-count") || "";
+    var m = raw.match(/^([^0-9]*)([0-9]+(?:[.,][0-9]+)?)(.*)$/);
+    if (!m) return;
+    var target = parseFloat(m[2].replace(",", "."));
+    var decimals = (m[2].split(/[.,]/)[1] || "").length;
+    var start = null, dur = 1400;
+    function step(ts) {
+      if (start === null) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = m[1] + (target * eased).toFixed(decimals) + m[3];
+      if (p < 1) requestAnimationFrame(step); else el.textContent = raw;
+    }
+    requestAnimationFrame(step);
   }
 
   Promise.all([load("site"), load("film"), load("photos"), load("design")])
