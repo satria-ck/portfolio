@@ -47,6 +47,7 @@ collections:
             fields:
               - { name: title, label: Title, widget: string }
               - { name: text, label: Description, widget: text }
+              - { name: icon, label: Icon, widget: select, required: false, default: "", hint: "Leave as Auto to pick an icon from the title", options: [{ label: "Auto", value: "" }, { label: "Video camera", value: "video" }, { label: "Editing sliders", value: "edit" }, { label: "Colour", value: "colour" }, { label: "Photo camera", value: "camera" }, { label: "Design pen", value: "design" }, { label: "Megaphone", value: "megaphone" }, { label: "People", value: "people" }, { label: "Microphone", value: "mic" }, { label: "Idea", value: "idea" }] }
           - name: experience
             label: Experience
             widget: list

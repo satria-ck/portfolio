@@ -53,8 +53,33 @@
     degree: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 1.5 4 2 6 2s4-.5 6-2v-5"/><path d="M22 9v6"/>',
     camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
     colour: '<circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="14" r="5"/>',
-    award: '<circle cx="12" cy="9" r="5"/><path d="M8.5 13l-1.5 8 5-3 5 3-1.5-8"/>'
+    award: '<circle cx="12" cy="9" r="5"/><path d="M8.5 13l-1.5 8 5-3 5 3-1.5-8"/>',
+    video: '<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3z"/><circle cx="7" cy="10" r="1" fill="currentColor"/>',
+    edit: '<path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 12h3"/><path d="M11 12h9"/><circle cx="9" cy="12" r="2"/><path d="M4 17h12"/><path d="M20 17h0"/><circle cx="18" cy="17" r="2"/>',
+    design: '<path d="M12 3l7 7-5 9H10l-5-9z"/><circle cx="12" cy="11" r="1.6"/><path d="M12 3v6.4"/><path d="M9 21h6"/>',
+    megaphone: '<path d="M3 10v4a1 1 0 0 0 1 1h3l8 4V5L7 9H4a1 1 0 0 0-1 1z"/><path d="M19 9a4 4 0 0 1 0 6"/><path d="M7 15l1.5 5h3L10 16"/>',
+    people: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/>',
+    mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/>',
+    idea: '<path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'
   };
+
+  function skillIcon(s) {
+    var name = String(s.icon || "").trim().toLowerCase();
+    if (!ICONS[name]) {
+      var t = ((s.title || "") + " " + (s.text || "")).toLowerCase();
+      var title = (s.title || "").toLowerCase();
+      if (/photo|foto|design|desain/.test(title)) name = "design";
+      else if (/edit|colou?r|grading/.test(title)) name = "edit";
+      else if (/market|church|gereja|partner|brand/.test(title)) name = "megaphone";
+      else if (/podcast|audio|voice/.test(title)) name = "mic";
+      else if (/video|film|production|produksi/.test(t)) name = "video";
+      else name = "idea";
+    }
+    return (
+      '<span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" ' +
+      'stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + ICONS[name] + "</svg></span>"
+    );
+  }
 
   function itemIcon(item, kind) {
     var logo = String(item.logo || "").trim();
@@ -223,7 +248,7 @@
         '<div class="section-head" data-reveal><h2 class="title">What I do</h2></div>' +
         '<div class="grid-skills">' +
         (site.skills || []).map(function (s) {
-          return '<div class="skill" data-reveal><h3>' + esc(s.title) + "</h3><p>" + esc(s.text) + "</p></div>";
+          return '<div class="skill" data-reveal>' + skillIcon(s) + '<h3>' + esc(s.title) + "</h3><p>" + esc(s.text) + "</p></div>";
         }).join("") +
         "</div></div></section>"
     );
