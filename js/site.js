@@ -60,8 +60,31 @@
     megaphone: '<path d="M3 10v4a1 1 0 0 0 1 1h3l8 4V5L7 9H4a1 1 0 0 0-1 1z"/><path d="M19 9a4 4 0 0 1 0 6"/><path d="M7 15l1.5 5h3L10 16"/>',
     people: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/>',
     mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/>',
+    eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M8 15h3"/>',
     idea: '<path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>'
   };
+
+  function svgIcon(name, cls, size) {
+    return (
+      '<span class="' + cls + '" aria-hidden="true"><svg viewBox="0 0 24 24" width="' + size + '" height="' + size + '" fill="none" ' +
+      'stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + ICONS[name] + "</svg></span>"
+    );
+  }
+
+  function statIcon(s) {
+    var name = String(s.icon || "").trim().toLowerCase();
+    if (!ICONS[name]) {
+      var t = ((s.label || "") + " " + (s.value || "")).toLowerCase();
+      if (/view|watch|tonton/.test(t)) name = "eye";
+      else if (/subscri|follower|audience|people/.test(t)) name = "people";
+      else if (/podcast|episode|audio/.test(t)) name = "mic";
+      else if (/year|yrs|tahun/.test(t)) name = "calendar";
+      else if (/film|video/.test(t)) name = "video";
+      else name = "award";
+    }
+    return svgIcon(name, "stat-icon", 22);
+  }
 
   function skillIcon(s) {
     var name = String(s.icon || "").trim().toLowerCase();
@@ -163,11 +186,13 @@
     var stats = site.stats || [];
     if (stats.length) {
       parts.push(
-        '<section class="stats" aria-label="Highlights"><div class="wrap">' +
+        '<section class="stats" aria-labelledby="impact-title"><div class="wrap">' +
+          '<h2 id="impact-title" class="stats-title" data-reveal>' + esc(site.stats_title || "Key Impact") + "</h2>" +
+          '<div class="stats-grid">' +
           stats.map(function (s) {
-            return '<div class="stat" data-reveal><b data-count="' + esc(s.value) + '">' + esc(s.value) + "</b><span>" + esc(s.label) + "</span></div>";
+            return '<div class="stat" data-reveal>' + statIcon(s) + '<b data-count="' + esc(s.value) + '">' + esc(s.value) + "</b><span>" + esc(s.label) + "</span></div>";
           }).join("") +
-        "</div></section>"
+        "</div></div></section>"
       );
     }
 
@@ -286,7 +311,10 @@
     var wa = String(site.whatsapp || "").replace(/\D/g, "");
     if (wa) links.push(["https://wa.me/" + wa, "WhatsApp"]);
     var ig = safeUrl(site.instagram);
-    if (ig) links.push([ig, "Instagram"]);
+    if (ig) {
+      var handle = (ig.match(/instagram\.com\/([A-Za-z0-9._]+)/i) || [])[1];
+      links.push([ig, handle ? "Instagram @" + handle : "Instagram"]);
+    }
 
     parts.push(
       '<section id="contact" class="wrap" style="padding-bottom:88px"><div class="contact-box" data-reveal>' +
