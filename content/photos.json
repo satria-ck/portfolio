@@ -7,11 +7,6 @@
       "text": "Campaign, product and flat-lay photography for a Jakarta skincare brand, 2021. I handled the concept, styling, lighting and retouching.",
       "items": [
         {
-          "image": "/images/uploads/harlette-oatmilk-model.jpg",
-          "caption": "Oatmilk campaign",
-          "alt": "Close-up of a model with an oat facial wash on her face, against a blue background"
-        },
-        {
           "image": "/images/uploads/harlette-lineup-pink.jpg",
           "caption": "Product line-up",
           "alt": "Harlette and Pore Hero skincare bottles and tubes arranged on white plinths against a pink wall"
@@ -164,11 +159,6 @@
           "alt": "Cheese toast, an orange juice with a dried orange slice and a takeaway coffee on a wooden table"
         },
         {
-          "image": "/images/uploads/kopiseru-lemon-portrait.jpg",
-          "caption": "Behind the bar",
-          "alt": "A woman holding a lemon slice over one eye at a café table, the coffee bar blurred behind her"
-        },
-        {
           "image": "/images/uploads/madame-sisca-menu.jpg",
           "caption": "Madame Sisca menu",
           "alt": "Grid of menu photos for Madame Sisca: Indonesian and Western dishes on white plates"
@@ -180,11 +170,6 @@
       "text": "Portrait, fashion and street sessions.",
       "items": [
         {
-          "image": "/images/uploads/street-smoke-2.jpg",
-          "caption": "Orange smoke",
-          "alt": "A woman in sunglasses and a red jacket surrounded by orange smoke in an empty lot"
-        },
-        {
           "image": "/images/uploads/portrait-white-1.jpg",
           "caption": "Window light",
           "alt": "Portrait of a young woman in a white sweater leaning on a table by tall windows"
@@ -195,14 +180,9 @@
           "alt": "A woman in sunglasses holding a watermelon slice like a smile in front of a pink graffiti wall"
         },
         {
-          "image": "/images/uploads/portrait-white-2.jpg",
-          "caption": "Quiet afternoon",
-          "alt": "A young woman in a white sweater and striped trousers resting her head on her hand"
-        },
-        {
           "image": "/images/uploads/street-smoke-1.jpg",
-          "caption": "Into the smoke",
-          "alt": "A woman almost hidden in a cloud of orange smoke, only her white sunglasses visible"
+          "caption": "Orange smoke",
+          "alt": "A woman in sunglasses and a red corduroy jacket surrounded by orange smoke in an empty lot"
         }
       ]
     },
@@ -212,13 +192,8 @@
       "items": [
         {
           "image": "/images/uploads/bts-fall7times-1.jpg",
-          "caption": "Assistant director, Fall 7 Times (2020)",
+          "caption": "Assistant director on set, Fall 7 Times (2020)",
           "alt": "Three behind-the-scenes shots: directing with a megaphone from a car boot, briefing the crew, and cyclists checking their phones"
-        },
-        {
-          "image": "/images/uploads/bts-fall7times-2.jpg",
-          "caption": "On set, Fall 7 Times",
-          "alt": "Three behind-the-scenes shots: a clapperboard slate, the crew checking a monitor, and an operator on a long lens"
         },
         {
           "image": "/images/uploads/campaign-menyambung-harapan.jpg",

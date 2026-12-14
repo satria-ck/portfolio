@@ -136,3 +136,14 @@ collections:
               - { name: description, label: Type of work, widget: string, required: false }
               - { name: link, label: Link (Instagram, Behance), widget: string, required: false }
               - { name: image, label: Cover (4:5), widget: image, required: false }
+              - { name: meta, label: Small detail, widget: string, required: false, hint: "e.g. 12 covers · Instagram carousel" }
+              - name: gallery
+                label: Gallery (optional)
+                widget: list
+                required: false
+                hint: "Add images to show this project as a full-width gallery. Leave empty to show it as a single card."
+                summary: "{{fields.caption}}"
+                fields:
+                  - { name: image, label: Image (4:5), widget: image, required: false }
+                  - { name: caption, label: Caption, widget: string, required: false }
+                  - { name: alt, label: Short description for screen readers, widget: string, required: false }

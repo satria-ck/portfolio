@@ -247,7 +247,7 @@
             return (
               '<div class="photo-series">' +
               (g.title ? '<div class="series-head" data-reveal><h3>' + esc(g.title) + "</h3>" + (g.text ? "<p>" + esc(g.text) + "</p>" : "") + "</div>" : "") +
-              '<div class="gallery" id="gallery-' + gi + '">' +
+              '<div class="gallery" data-lb id="gallery-' + gi + '">' +
               shots.map(function (p, i) {
                 return (
                   '<figure class="shot' + (i >= show ? " is-more" : "") + '"' + (i < show ? " data-reveal" : "") + ">" +
@@ -268,20 +268,46 @@
     // Design
     var designs = design.items || [];
     if (designs.length) {
+      var cards = designs.filter(function (d) { return !(d.gallery && d.gallery.length); });
+      var projects = designs.filter(function (d) { return d.gallery && d.gallery.length; });
       parts.push(
         '<section id="design" class="wrap section">' + head(design.title, design.note) +
-          '<div class="grid-design">' +
-          designs.map(function (d) {
+          projects.map(function (d) {
             var link = safeUrl(d.link);
-            var inner =
-              media("design-cover", "Design", d.image, "Cover of " + d.title) +
-              "<h3>" + esc(d.title) + "</h3>" +
-              (d.description ? "<p>" + esc(d.description) + "</p>" : "");
-            return link
-              ? '<a class="work" data-reveal href="' + esc(link) + '"' + external(link) + ">" + inner + "</a>"
-              : '<div class="work" data-reveal>' + inner + "</div>";
+            var shots = d.gallery.filter(function (g) { return g.image; });
+            return (
+              '<div class="design-project">' +
+              '<div class="project-head" data-reveal><div><h3>' + esc(d.title) + "</h3>" +
+              (d.meta ? '<span class="views">' + esc(d.meta) + "</span>" : "") + "</div>" +
+              "<div>" + (d.description ? "<p>" + esc(d.description) + "</p>" : "") +
+              (link ? '<a class="btn btn-ghost" href="' + esc(link) + '"' + external(link) + ">See it on Instagram</a>" : "") +
+              "</div></div>" +
+              '<div class="cover-grid" data-lb>' +
+              shots.map(function (g) {
+                return (
+                  '<figure class="cover" data-reveal><img src="' + esc(g.image) + '" alt="' + esc(g.alt || g.caption || "") +
+                  '" loading="lazy" onerror="this.parentNode.remove()">' +
+                  (g.caption ? "<figcaption>" + esc(g.caption) + "</figcaption>" : "") + "</figure>"
+                );
+              }).join("") +
+              "</div></div>"
+            );
           }).join("") +
-        "</div></section>"
+          (cards.length
+            ? '<div class="grid-design">' +
+              cards.map(function (d) {
+                var link = safeUrl(d.link);
+                var inner =
+                  media("design-cover", "Design", d.image, "Cover of " + d.title) +
+                  "<h3>" + esc(d.title) + "</h3>" +
+                  (d.description ? "<p>" + esc(d.description) + "</p>" : "");
+                return link
+                  ? '<a class="work" data-reveal href="' + esc(link) + '"' + external(link) + ">" + inner + "</a>"
+                  : '<div class="work" data-reveal>' + inner + "</div>";
+              }).join("") +
+              "</div>"
+            : "") +
+        "</section>"
       );
     }
 
@@ -388,7 +414,7 @@
         if (!open) g.parentNode.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
-    var imgs = Array.prototype.slice.call(document.querySelectorAll(".gallery .shot img"));
+    var imgs = Array.prototype.slice.call(document.querySelectorAll("[data-lb] img"));
     if (!imgs.length) return;
     var box = document.createElement("div");
     box.className = "lightbox";
@@ -405,7 +431,7 @@
     var multi = imgs.length > 1;
     box.querySelector(".lb-prev").hidden = !multi;
     box.querySelector(".lb-next").hidden = !multi;
-    function visible() { return imgs.filter(function (im) { return im.offsetParent !== null; }); }
+    function visible(g) { return imgs.filter(function (im) { return im.offsetParent !== null && im.closest("[data-lb]") === g; }); }
     var list = imgs;
     function show(i) {
       idx = (i + list.length) % list.length;
@@ -415,7 +441,7 @@
       var fc = src.parentNode.querySelector("figcaption");
       cap.textContent = fc ? fc.textContent : "";
     }
-    function open(i) { last = document.activeElement; list = visible(); i = list.indexOf(imgs[i]); multi = list.length > 1; box.querySelector(".lb-prev").hidden = !multi; box.querySelector(".lb-next").hidden = !multi; show(i); box.classList.add("open"); document.body.style.overflow = "hidden"; box.querySelector(".lb-close").focus(); }
+    function open(i) { last = document.activeElement; list = visible(imgs[i].closest("[data-lb]")); i = list.indexOf(imgs[i]); multi = list.length > 1; box.querySelector(".lb-prev").hidden = !multi; box.querySelector(".lb-next").hidden = !multi; show(i); box.classList.add("open"); document.body.style.overflow = "hidden"; box.querySelector(".lb-close").focus(); }
     function close() { box.classList.remove("open"); document.body.style.overflow = ""; if (last && last.focus) last.focus(); }
     imgs.forEach(function (im, i) {
       im.setAttribute("tabindex", "0");
