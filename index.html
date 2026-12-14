@@ -5,10 +5,23 @@
 <meta name="color-scheme" content="light dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Christian Katili · Video Producer and Content Creator</title>
-<meta name="description" content="Christian Katili, video producer and content creator in Bandung, Indonesia. Short films, podcasts and church content since 2015.">
-<meta property="og:title" content="Christian Katili · Video Producer and Content Creator">
-<meta property="og:description" content="Short films, podcasts and church content since 2015.">
+<meta name="description" content="Portfolio of Chris Katili, videographer and content producer in Bandung, Indonesia. Short films, photography and design.">
+<link rel="canonical" href="https://chriskatili.com/">
+<meta property="og:site_name" content="Chris Katili">
+<meta property="og:title" content="Portfolio of Chris Katili">
+<meta property="og:description" content="Videographer and content producer in Bandung, Indonesia. Short films, photography and design.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://chriskatili.com/">
+<meta property="og:image" content="https://chriskatili.com/images/share.jpg">
+<meta property="og:image:secure_url" content="https://chriskatili.com/images/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Portfolio of Chris Katili, chriskatili.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Portfolio of Chris Katili">
+<meta name="twitter:description" content="Videographer and content producer in Bandung, Indonesia. Short films, photography and design.">
+<meta name="twitter:image" content="https://chriskatili.com/images/share.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F1012'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Arial' font-weight='700' font-size='30' fill='%23F2B35B'%3ECK%3C/text%3E%3C/svg%3E">
 <script>try{var t=localStorage.getItem("ck-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -84,6 +97,13 @@ h2.title{font-family:var(--display);font-size:clamp(32px,4vw,44px);line-height:1
 .grid-work{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
 .work{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit}
 .work .media{aspect-ratio:16/9;border-radius:14px;transition:transform .2s ease}
+.work-featured{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px 32px;align-items:center}
+.work-featured .media{grid-row:1/span 3}
+.work-featured .work-row{flex-direction:column;align-items:flex-start;gap:6px}
+.work-featured h3{font-family:var(--display);font-size:clamp(28px,3vw,40px);font-weight:700;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.work-featured p{font-size:16px;line-height:1.6}
+.fav-badge{display:inline-block;font-family:inherit;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;background:var(--accent);color:var(--ink);border-radius:999px;padding:4px 10px}
+@media (max-width:760px){.work-featured{display:flex;flex-direction:column;align-items:stretch}.work-featured .media{width:100%}.work-featured .work-row{flex-direction:row;align-items:baseline;justify-content:space-between}.work-featured h3{font-size:24px}}
 .work .media.zoom-1 img{transform:scale(1.1)}
 .work .media.zoom-2 img{transform:scale(1.2)}
 .work .media.zoom-3 img{transform:scale(1.33)}

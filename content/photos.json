@@ -133,6 +133,109 @@
           "alt": "A rooster looking out from a wooden cage at a market, with a man crouching in the background"
         }
       ]
+    },
+    {
+      "title": "Kopi Seru · Food and beverage",
+      "text": "Menu and lifestyle photography for a Bandung coffee shop, 2021–2022, plus a menu shoot for Madame Sisca.",
+      "items": [
+        {
+          "image": "/images/uploads/kopiseru-toast-espresso.jpg",
+          "caption": "Toast and espresso",
+          "alt": "Top-down shot of toast with orange spread and an espresso on a wooden coaster, on a blue table"
+        },
+        {
+          "image": "/images/uploads/kopiseru-lemon-laugh.jpg",
+          "caption": "Fresh orange",
+          "alt": "A woman in a hijab laughing and holding a lemon slice over one eye, with an orange drink in front of her"
+        },
+        {
+          "image": "/images/uploads/kopiseru-cappuccino.jpg",
+          "caption": "Cappuccino, to stay or to go",
+          "alt": "A red cappuccino cup with heart latte art beside a white takeaway cup with a red exclamation mark"
+        },
+        {
+          "image": "/images/uploads/kopiseru-croissant.jpg",
+          "caption": "Croissant sandwich",
+          "alt": "Croissant with steak and a soft egg, fries, mushrooms and cherry tomatoes on a white plate"
+        },
+        {
+          "image": "/images/uploads/kopiseru-cheese-toast.jpg",
+          "caption": "Cheese toast and orange juice",
+          "alt": "Cheese toast, an orange juice with a dried orange slice and a takeaway coffee on a wooden table"
+        },
+        {
+          "image": "/images/uploads/kopiseru-lemon-portrait.jpg",
+          "caption": "Behind the bar",
+          "alt": "A woman holding a lemon slice over one eye at a café table, the coffee bar blurred behind her"
+        },
+        {
+          "image": "/images/uploads/madame-sisca-menu.jpg",
+          "caption": "Madame Sisca menu",
+          "alt": "Grid of menu photos for Madame Sisca: Indonesian and Western dishes on white plates"
+        }
+      ]
+    },
+    {
+      "title": "Fashion and street",
+      "text": "Portrait, fashion and street sessions.",
+      "items": [
+        {
+          "image": "/images/uploads/street-smoke-2.jpg",
+          "caption": "Orange smoke",
+          "alt": "A woman in sunglasses and a red jacket surrounded by orange smoke in an empty lot"
+        },
+        {
+          "image": "/images/uploads/portrait-white-1.jpg",
+          "caption": "Window light",
+          "alt": "Portrait of a young woman in a white sweater leaning on a table by tall windows"
+        },
+        {
+          "image": "/images/uploads/street-watermelon.jpg",
+          "caption": "Summer smile",
+          "alt": "A woman in sunglasses holding a watermelon slice like a smile in front of a pink graffiti wall"
+        },
+        {
+          "image": "/images/uploads/portrait-white-2.jpg",
+          "caption": "Quiet afternoon",
+          "alt": "A young woman in a white sweater and striped trousers resting her head on her hand"
+        },
+        {
+          "image": "/images/uploads/street-smoke-1.jpg",
+          "caption": "Into the smoke",
+          "alt": "A woman almost hidden in a cloud of orange smoke, only her white sunglasses visible"
+        }
+      ]
+    },
+    {
+      "title": "On set and on assignment",
+      "text": "Behind the scenes and campaign work: assistant director on the feature film Fall 7 Times, a campaign shoot and an interview series.",
+      "items": [
+        {
+          "image": "/images/uploads/bts-fall7times-1.jpg",
+          "caption": "Assistant director, Fall 7 Times (2020)",
+          "alt": "Three behind-the-scenes shots: directing with a megaphone from a car boot, briefing the crew, and cyclists checking their phones"
+        },
+        {
+          "image": "/images/uploads/bts-fall7times-2.jpg",
+          "caption": "On set, Fall 7 Times",
+          "alt": "Three behind-the-scenes shots: a clapperboard slate, the crew checking a monitor, and an operator on a long lens"
+        },
+        {
+          "image": "/images/uploads/campaign-menyambung-harapan.jpg",
+          "caption": "Campaign: Menyambung Harapan (2020)",
+          "alt": "A smiling woman holding a navy Menyambung Harapan power bank against a white wall"
+        },
+        {
+          "image": "/images/uploads/event-batak-party.jpg",
+          "caption": "Batak traditional celebration",
+          "alt": "Guests in kebaya and suits raising their hands and laughing while dancing at a Batak traditional celebration"
+        },
+        {
+          "image": "/images/uploads/interview-super.jpg",
+          "caption": "Interview series: Super (2019)",
+          "alt": "Eight people in black and white seated in a row under a neon SUPER title on a purple background"
+        }
+      ]
     }
   ]
 }

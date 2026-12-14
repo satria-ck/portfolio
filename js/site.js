@@ -205,6 +205,7 @@
         films.map(function (w) {
           var link = safeUrl(w.link);
           var id = youtubeId(link);
+          var feat = w.featured ? " work-featured" : "";
           var custom = String(w.image || "").trim();
           var img = custom || (id ? "https://img.youtube.com/vi/" + id + "/maxresdefault.jpg" : "");
           var fallback = !custom && id ? "https://img.youtube.com/vi/" + id + "/hqdefault.jpg" : "";
@@ -220,12 +221,12 @@
             "</figure>";
           var inner =
             fig +
-            '<div class="work-row"><h3>' + esc(w.title) + "</h3>" +
+            '<div class="work-row"><h3>' + (w.featured ? '<span class="fav-badge">Favourite</span>' : "") + esc(w.title) + "</h3>" +
             (w.meta ? '<span class="views">' + esc(w.meta) + "</span>" : "") + "</div>" +
             (w.description ? "<p>" + esc(w.description) + "</p>" : "");
           return link
-            ? '<a class="work" data-reveal href="' + esc(link) + '"' + external(link) + ">" + inner + "</a>"
-            : '<div class="work" data-reveal>' + inner + "</div>";
+            ? '<a class="work' + feat + '" data-reveal href="' + esc(link) + '"' + external(link) + ">" + inner + "</a>"
+            : '<div class="work' + feat + '" data-reveal>' + inner + "</div>";
         }).join("") +
         "</div>" +
         (channel ? '<a class="btn btn-ghost more" href="' + esc(channel) + '"' + external(channel) + ">Watch more on YouTube</a>" : "") +
@@ -241,14 +242,15 @@
         '<section id="photography" class="photo-band"><div class="wrap section">' + head(photos.title, photos.note) +
           series.map(function (g, gi) {
             var shots = g.items.filter(function (p) { return p.image; });
-            var extra = shots.length - SHOW;
+            var show = shots.length <= SHOW + 2 ? shots.length : SHOW;
+            var extra = shots.length - show;
             return (
               '<div class="photo-series">' +
               (g.title ? '<div class="series-head" data-reveal><h3>' + esc(g.title) + "</h3>" + (g.text ? "<p>" + esc(g.text) + "</p>" : "") + "</div>" : "") +
               '<div class="gallery" id="gallery-' + gi + '">' +
               shots.map(function (p, i) {
                 return (
-                  '<figure class="shot' + (i >= SHOW ? " is-more" : "") + '"' + (i < SHOW ? " data-reveal" : "") + ">" +
+                  '<figure class="shot' + (i >= show ? " is-more" : "") + '"' + (i < show ? " data-reveal" : "") + ">" +
                   '<img src="' + esc(p.image) + '" alt="' + esc(p.alt || p.caption || "") + '" loading="lazy" onerror="this.parentNode.remove()">' +
                   (p.caption ? "<figcaption>" + esc(p.caption) + "</figcaption>" : "") +
                   "</figure>"

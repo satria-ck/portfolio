@@ -93,6 +93,7 @@ collections:
               - { name: description, label: Description, widget: string, required: false }
               - { name: link, label: YouTube link, widget: string, required: false }
               - { name: image, label: Custom cover image (optional), widget: image, required: false, hint: "Upload your own 16:9 image, e.g. 1280 x 720 px. Leave empty to use the YouTube thumbnail." }
+              - { name: featured, label: Feature as favourite (full width), widget: boolean, required: false, default: false }
               - { name: zoom, label: Zoom to hide black bars, widget: select, required: false, default: "", hint: "Use this if the cover has black bars at the top and bottom", options: [{ label: "None", value: "" }, { label: "Small", value: "small" }, { label: "Medium", value: "medium" }, { label: "Large (cinemascope)", value: "large" }] }
 
       - name: photos
