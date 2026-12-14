@@ -36,7 +36,7 @@ collections:
             fields:
               - { name: value, label: Number, widget: string }
               - { name: label, label: Label, widget: string }
-              - { name: icon, label: Icon, widget: select, required: false, default: "", hint: "Leave as Auto to pick an icon from the label", options: [{ label: "Auto", value: "" }, { label: "Eye (views)", value: "eye" }, { label: "People", value: "people" }, { label: "Microphone", value: "mic" }, { label: "Calendar", value: "calendar" }, { label: "Video camera", value: "video" }, { label: "Award", value: "award" }] }
+              - { name: icon, label: Icon, widget: select, required: false, default: "", hint: "Leave as Auto to pick an icon from the label", options: [{ label: "Auto", value: "" }, { label: "Eye (views)", value: "eye" }, { label: "People", value: "people" }, { label: "Microphone", value: "mic" }, { label: "Calendar", value: "calendar" }, { label: "Video camera", value: "video" }, { label: "Play (series)", value: "play" }, { label: "Award", value: "award" }] }
           - name: about
             label: About me (paragraphs)
             widget: list

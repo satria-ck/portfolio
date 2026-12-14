@@ -15,8 +15,14 @@
       "label": "views on the yesHEis Indonesia channel"
     },
     {
-      "value": "415K",
-      "label": "subscribers"
+      "value": "26",
+      "label": "short films for yesHEis Originals",
+      "icon": "video"
+    },
+    {
+      "value": "75",
+      "label": "series episodes, reels and testimony stories",
+      "icon": "play"
     },
     {
       "value": "37",
