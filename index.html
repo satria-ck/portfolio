@@ -170,9 +170,12 @@ a.work:hover .design-cover{transform:translateY(-3px)}
 .contact-box > div:first-child{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:12px}
 .contact-box h2{font-family:var(--display);font-size:clamp(32px,4vw,44px);line-height:1.1}
 .contact-box p{font-size:18px}
-.contact-links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.contact-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-size:17px;font-weight:500}
-.contact-links a:hover{color:var(--ink);text-decoration-thickness:2px}
+.contact-links{list-style:none;margin:0;padding:0;display:flex;gap:14px}
+.contact-links a.social{display:flex;align-items:center;justify-content:center;width:60px;height:60px;border-radius:18px;background:rgba(26,25,22,.08);color:var(--ink);text-decoration:none;transition:transform .4s cubic-bezier(.3,1.6,.5,1),background .25s ease,color .25s ease,box-shadow .25s ease}
+.contact-links a.social svg{transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.contact-links a.social:hover,.contact-links a.social:focus-visible{background:var(--ink);color:var(--accent);transform:translateY(-4px) rotate(-6deg);box-shadow:0 10px 22px rgba(26,25,22,.25)}
+.contact-links a.social:hover svg{transform:scale(1.12)}
+.contact-links a.social:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
 footer{color:var(--dim);font-size:14px;padding-top:8px;padding-bottom:48px}
 
@@ -228,7 +231,7 @@ header.site.scrolled{box-shadow:0 6px 24px rgba(26,25,22,.08)}
 @media (max-width:900px) and (min-width:601px){
   .gallery{columns:2}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.skill,.skill::before,.skill::after,.skill-icon,.skill-icon svg,.stat-icon,.item-icon,.item-text,.item.has-icon::before{transition:none}.skill:hover{translate:none}.work .media{transition:none}.shot img,.lightbox{transition:none}.gallery.expanded .shot.is-more{animation:none}.scroll-cue span::after{animation:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.skill,.skill::before,.skill::after,.skill-icon,.skill-icon svg,.stat-icon,.item-icon,.item-text,.item.has-icon::before{transition:none}.skill:hover{translate:none}.work .media{transition:none}.shot img,.lightbox{transition:none}.contact-links a.social,.contact-links a.social svg{transition:none}.gallery.expanded .shot.is-more{animation:none}.scroll-cue span::after{animation:none}}
 
 .empty{color:var(--muted);font-size:15px}
 .loading{padding:120px 32px;text-align:center;color:var(--muted)}

@@ -73,7 +73,7 @@ collections:
           - { name: email, label: Email, widget: string, required: false }
           - { name: linkedin, label: LinkedIn link, widget: string, required: false, hint: "Full link, e.g. https://www.linkedin.com/in/your-name" }
           - { name: whatsapp, label: WhatsApp number, widget: string, required: false, hint: "Numbers only, starting with 62, e.g. 6281234567890" }
-          - { name: instagram, label: Instagram link, widget: string, required: false }
+          - { name: instagram, label: Instagram link, widget: string, hint: "Full link, e.g. https://www.instagram.com/chriskatili.studio/", required: false }
           - { name: footer, label: Footer text, widget: string }
 
       - name: film

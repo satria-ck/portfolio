@@ -318,24 +318,34 @@
     );
 
     // Contact
+    var SOCIAL = {
+      email: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/>',
+      linkedin: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5V16"/><circle cx="8" cy="7.6" r=".9" fill="currentColor" stroke="none"/><path d="M12 16v-5.5"/><path d="M12 13c0-1.7 1-2.7 2.4-2.7S16.5 11.2 16.5 13v3"/>',
+      whatsapp: '<path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.8z"/><path d="M9.2 8.8c.2 2.7 2.6 5.3 5.6 5.8l1-1.3-1.8-1-.9.8c-.9-.4-1.8-1.3-2.2-2.2l.8-.9-1-1.8z"/>',
+      instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/>'
+    };
     var links = [];
-    if (site.email) links.push(['mailto:' + site.email.trim(), site.email.trim()]);
-    var li = safeUrl(site.linkedin);
-    if (li) links.push([li, "LinkedIn"]);
-    var wa = String(site.whatsapp || "").replace(/\D/g, "");
-    if (wa) links.push(["https://wa.me/" + wa, "WhatsApp"]);
     var ig = safeUrl(site.instagram);
     if (ig) {
       var handle = (ig.match(/instagram\.com\/([A-Za-z0-9._]+)/i) || [])[1];
-      links.push([ig, handle ? "Instagram @" + handle : "Instagram"]);
+      links.push([ig, "instagram", handle ? "Instagram @" + handle : "Instagram"]);
     }
+    if (site.email) links.push(["mailto:" + site.email.trim(), "email", "Email " + site.email.trim()]);
+    var li = safeUrl(site.linkedin);
+    if (li) links.push([li, "linkedin", "LinkedIn"]);
+    var wa = String(site.whatsapp || "").replace(/\D/g, "");
+    if (wa) links.push(["https://wa.me/" + wa, "whatsapp", "WhatsApp"]);
 
     parts.push(
       '<section id="contact" class="wrap" style="padding-bottom:88px"><div class="contact-box" data-reveal>' +
         "<div><h2>" + esc(site.contact_title) + "</h2><p>" + esc(site.contact_text) + "</p></div>" +
         '<ul class="contact-links">' +
         links.map(function (l) {
-          return '<li><a href="' + esc(l[0]) + '"' + external(l[0]) + ">" + esc(l[1]) + "</a></li>";
+          return (
+            '<li><a class="social" href="' + esc(l[0]) + '"' + external(l[0]) + ' aria-label="' + esc(l[2]) + '" title="' + esc(l[2]) + '">' +
+            '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+            SOCIAL[l[1]] + "</svg></a></li>"
+          );
         }).join("") +
         "</ul></div></section>"
     );
