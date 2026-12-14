@@ -2,11 +2,20 @@
   "title": "Photography",
   "note": "Nationally certified photographer",
   "items": [
-    { "image": "", "caption": "[Category · Year]", "alt": "" },
-    { "image": "", "caption": "[Category · Year]", "alt": "" },
-    { "image": "", "caption": "[Category · Year]", "alt": "" },
-    { "image": "", "caption": "[Category · Year]", "alt": "" },
-    { "image": "", "caption": "[Category · Year]", "alt": "" },
-    { "image": "", "caption": "[Category · Year]", "alt": "" }
+    {
+      "image": "/images/uploads/harlette-oatmilk-model.jpg",
+      "caption": "Beauty campaign · Harlette · 2021",
+      "alt": "Close-up of a model with an oat facial wash on her face, against a blue background"
+    },
+    {
+      "image": "/images/uploads/harlette-oatmilk-texture.jpg",
+      "caption": "Product and texture · Harlette · 2021",
+      "alt": "Blue Oatmilk Gentle Facial Wash tube with a swatch of the product on a white plinth, surrounded by oats and wheat"
+    },
+    {
+      "image": "/images/uploads/harlette-oatmilk-detail.jpg",
+      "caption": "Product detail · Harlette · 2021",
+      "alt": "Close-up of the facial wash cap beside a white dish with oats and dried wheat"
+    }
   ]
 }

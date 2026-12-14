@@ -330,6 +330,7 @@
     document.getElementById("main").innerHTML = parts.join("\n");
     document.getElementById("footer").textContent = site.footer || "";
     setupMotion();
+    setupLightbox();
 
     // Jump to the section in the address bar, now that it exists.
     if (location.hash) {
@@ -340,6 +341,54 @@
 
 
   // ---------- Motion: scroll reveals, count-up numbers, hero parallax ----------
+  function setupLightbox() {
+    var imgs = Array.prototype.slice.call(document.querySelectorAll(".gallery .shot img"));
+    if (!imgs.length) return;
+    var box = document.createElement("div");
+    box.className = "lightbox";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", "Photo viewer");
+    box.innerHTML =
+      '<button class="lb-close" aria-label="Close">\u00d7</button>' +
+      '<button class="lb-prev" aria-label="Previous photo">\u2039</button>' +
+      '<img alt=""><p></p>' +
+      '<button class="lb-next" aria-label="Next photo">\u203a</button>';
+    document.body.appendChild(box);
+    var big = box.querySelector("img"), cap = box.querySelector("p"), idx = 0, last = null;
+    var multi = imgs.length > 1;
+    box.querySelector(".lb-prev").hidden = !multi;
+    box.querySelector(".lb-next").hidden = !multi;
+    function show(i) {
+      idx = (i + imgs.length) % imgs.length;
+      var src = imgs[idx];
+      big.src = src.currentSrc || src.src;
+      big.alt = src.alt;
+      var fc = src.parentNode.querySelector("figcaption");
+      cap.textContent = fc ? fc.textContent : "";
+    }
+    function open(i) { last = document.activeElement; show(i); box.classList.add("open"); document.body.style.overflow = "hidden"; box.querySelector(".lb-close").focus(); }
+    function close() { box.classList.remove("open"); document.body.style.overflow = ""; if (last && last.focus) last.focus(); }
+    imgs.forEach(function (im, i) {
+      im.setAttribute("tabindex", "0");
+      im.setAttribute("role", "button");
+      im.addEventListener("click", function () { open(i); });
+      im.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(i); } });
+    });
+    box.addEventListener("click", function (e) {
+      var t = e.target;
+      if (t.classList.contains("lb-prev")) show(idx - 1);
+      else if (t.classList.contains("lb-next")) show(idx + 1);
+      else if (t !== big) close();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (!box.classList.contains("open")) return;
+      if (e.key === "Escape") close();
+      else if (e.key === "ArrowLeft" && multi) show(idx - 1);
+      else if (e.key === "ArrowRight" && multi) show(idx + 1);
+    });
+  }
+
   function setupMotion() {
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var root = document.documentElement;
