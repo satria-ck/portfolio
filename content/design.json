@@ -5,10 +5,15 @@
     {
       "title": "Social Media RLVNT",
       "description": "Instagram carousel covers for @rlvnt.id. Faith questions, culture and everyday struggles, each cover with its own visual style so the feed never looks the same twice.",
-      "meta": "12 covers · Instagram carousel",
       "link": "https://www.instagram.com/rlvnt.id/",
       "image": "/images/uploads/rlvnt/ananias-safira.jpg",
+      "meta": "12 covers · Instagram carousel",
       "gallery": [
+        {
+          "image": "/images/uploads/rlvnt/herodes-control-freak.jpg",
+          "caption": "Herodes control freak",
+          "alt": "Herod, control freak: a fuzzy clay-style king with a gold crown on pink"
+        },
         {
           "image": "/images/uploads/rlvnt/ananias-safira.jpg",
           "caption": "Ananias & Safira",
@@ -16,18 +21,13 @@
         },
         {
           "image": "/images/uploads/rlvnt/iblis-raja-neraka.jpg",
-          "caption": "Iblis, raja neraka?",
+          "caption": "Devil is the king of hell?",
           "alt": "Is the devil the 'king' who tortures people in hell? A pink horned figure in a shirt and tie in a textured pink landscape"
         },
         {
           "image": "/images/uploads/rlvnt/tuhan-baik-dunia-kacau.jpg",
-          "caption": "Kalau Tuhan itu baik",
+          "caption": "is God really good?",
           "alt": "If God is good, why is the world full of chaos? Hand-lettered pink and blue title over an ink drawing of a ruined city"
-        },
-        {
-          "image": "/images/uploads/rlvnt/just-be-yourself.jpg",
-          "caption": "Just be yourself",
-          "alt": "Is 'just be yourself' the best advice? Collage of a man in a yellow shirt on magenta with torn tape"
         },
         {
           "image": "/images/uploads/rlvnt/deisme.jpg",
@@ -35,19 +35,24 @@
           "alt": "Getting to know deism: a giant eye inside a fantasy globe with a chat bubble asking if God cares"
         },
         {
+          "image": "/images/uploads/rlvnt/just-be-yourself.jpg",
+          "caption": "Just be yourself?",
+          "alt": "Is 'just be yourself' the best advice? Collage of a man in a yellow shirt on magenta with torn tape"
+        },
+        {
           "image": "/images/uploads/rlvnt/in-this-economy.jpg",
           "caption": "In this economy?!",
           "alt": "In this economy?! A man in a suit over a pile of banknotes, overthinking his finances"
         },
         {
-          "image": "/images/uploads/rlvnt/berduka-rencana-tuhan.jpg",
-          "caption": "Lagi berduka",
-          "alt": "Grieving and told 'don't be sad, it's God's plan': speech bubbles over green grass with white birds"
-        },
-        {
           "image": "/images/uploads/rlvnt/iblis.jpg",
           "caption": "Iblis",
           "alt": "Iblis: a statue face with a yellow paint stroke over the eyes and a question about the devil's rebellion"
+        },
+        {
+          "image": "/images/uploads/rlvnt/berduka-rencana-tuhan.jpg",
+          "caption": "Lagi berduka",
+          "alt": "Grieving and told 'don't be sad, it's God's plan': speech bubbles over green grass with white birds"
         },
         {
           "image": "/images/uploads/rlvnt/toxic.jpg",
@@ -56,18 +61,13 @@
         },
         {
           "image": "/images/uploads/rlvnt/semua-dosa-sama.jpg",
-          "caption": "Semua dosa sama?",
+          "caption": "Is all sin is the same?",
           "alt": "Are all sins the same? Bold pink and teal title with cartoon cats in sunglasses on purple"
         },
         {
           "image": "/images/uploads/rlvnt/rahasia-natal.jpg",
-          "caption": "Rahasia Natal",
+          "caption": "Secret of Christmas",
           "alt": "Christmas secret: a clay-style king with a parrot among pastel leaves, about the 'curse' in Jesus' genealogy"
-        },
-        {
-          "image": "/images/uploads/rlvnt/herodes-control-freak.jpg",
-          "caption": "Herodes control freak",
-          "alt": "Herod, control freak: a fuzzy clay-style king with a gold crown on pink"
         }
       ]
     }
