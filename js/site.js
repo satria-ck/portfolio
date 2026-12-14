@@ -221,20 +221,33 @@
     );
 
     // Photography
-    var shots = photos.items || [];
-    if (shots.length) {
+    var series = photos.series || (photos.items ? [{ title: "", text: "", items: photos.items }] : []);
+    series = series.filter(function (g) { return g.items && g.items.some(function (p) { return p.image; }); });
+    if (series.length) {
+      var SHOW = 6;
       parts.push(
         '<section id="photography" class="photo-band"><div class="wrap section">' + head(photos.title, photos.note) +
-          '<div class="gallery">' +
-          shots.map(function (p, i) {
+          series.map(function (g, gi) {
+            var shots = g.items.filter(function (p) { return p.image; });
+            var extra = shots.length - SHOW;
             return (
-              '<figure class="media shot' + (i === 0 ? " shot-big" : "") + '" data-reveal>Photo' +
-              (p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.alt || p.caption || "") + '" loading="lazy" onerror="this.remove()">' : "") +
-              (p.caption ? "<figcaption>" + esc(p.caption) + "</figcaption>" : "") +
-              "</figure>"
+              '<div class="photo-series">' +
+              (g.title ? '<div class="series-head" data-reveal><h3>' + esc(g.title) + "</h3>" + (g.text ? "<p>" + esc(g.text) + "</p>" : "") + "</div>" : "") +
+              '<div class="gallery" id="gallery-' + gi + '">' +
+              shots.map(function (p, i) {
+                return (
+                  '<figure class="shot' + (i >= SHOW ? " is-more" : "") + '"' + (i < SHOW ? " data-reveal" : "") + ">" +
+                  '<img src="' + esc(p.image) + '" alt="' + esc(p.alt || p.caption || "") + '" loading="lazy" onerror="this.parentNode.remove()">' +
+                  (p.caption ? "<figcaption>" + esc(p.caption) + "</figcaption>" : "") +
+                  "</figure>"
+                );
+              }).join("") +
+              "</div>" +
+              (extra > 0 ? '<button type="button" class="btn btn-ghost show-more" aria-controls="gallery-' + gi + '" aria-expanded="false" data-more="' + extra + '">Show ' + extra + " more photos</button>" : "") +
+              "</div>"
             );
           }).join("") +
-        "</div></div></section>"
+        "</div></section>"
       );
     }
 
@@ -342,6 +355,15 @@
 
   // ---------- Motion: scroll reveals, count-up numbers, hero parallax ----------
   function setupLightbox() {
+    Array.prototype.forEach.call(document.querySelectorAll(".show-more"), function (btn) {
+      btn.addEventListener("click", function () {
+        var g = document.getElementById(btn.getAttribute("aria-controls"));
+        var open = g.classList.toggle("expanded");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        btn.textContent = open ? "Show fewer photos" : "Show " + btn.getAttribute("data-more") + " more photos";
+        if (!open) g.parentNode.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
     var imgs = Array.prototype.slice.call(document.querySelectorAll(".gallery .shot img"));
     if (!imgs.length) return;
     var box = document.createElement("div");
@@ -359,15 +381,17 @@
     var multi = imgs.length > 1;
     box.querySelector(".lb-prev").hidden = !multi;
     box.querySelector(".lb-next").hidden = !multi;
+    function visible() { return imgs.filter(function (im) { return im.offsetParent !== null; }); }
+    var list = imgs;
     function show(i) {
-      idx = (i + imgs.length) % imgs.length;
-      var src = imgs[idx];
+      idx = (i + list.length) % list.length;
+      var src = list[idx];
       big.src = src.currentSrc || src.src;
       big.alt = src.alt;
       var fc = src.parentNode.querySelector("figcaption");
       cap.textContent = fc ? fc.textContent : "";
     }
-    function open(i) { last = document.activeElement; show(i); box.classList.add("open"); document.body.style.overflow = "hidden"; box.querySelector(".lb-close").focus(); }
+    function open(i) { last = document.activeElement; list = visible(); i = list.indexOf(imgs[i]); multi = list.length > 1; box.querySelector(".lb-prev").hidden = !multi; box.querySelector(".lb-next").hidden = !multi; show(i); box.classList.add("open"); document.body.style.overflow = "hidden"; box.querySelector(".lb-close").focus(); }
     function close() { box.classList.remove("open"); document.body.style.overflow = ""; if (last && last.focus) last.focus(); }
     imgs.forEach(function (im, i) {
       im.setAttribute("tabindex", "0");

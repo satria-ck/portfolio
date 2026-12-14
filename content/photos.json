@@ -1,21 +1,138 @@
 {
   "title": "Photography",
   "note": "Nationally certified photographer",
-  "items": [
+  "series": [
     {
-      "image": "/images/uploads/harlette-oatmilk-model.jpg",
-      "caption": "Beauty campaign · Harlette · 2021",
-      "alt": "Close-up of a model with an oat facial wash on her face, against a blue background"
+      "title": "Harlette · Beauty and product",
+      "text": "Campaign, product and flat-lay photography for a Jakarta skincare brand, 2021. I handled the concept, styling, lighting and retouching.",
+      "items": [
+        {
+          "image": "/images/uploads/harlette-oatmilk-model.jpg",
+          "caption": "Oatmilk campaign",
+          "alt": "Close-up of a model with an oat facial wash on her face, against a blue background"
+        },
+        {
+          "image": "/images/uploads/harlette-lineup-pink.jpg",
+          "caption": "Product line-up",
+          "alt": "Harlette and Pore Hero skincare bottles and tubes arranged on white plinths against a pink wall"
+        },
+        {
+          "image": "/images/uploads/harlette-facial-wash-oats.jpg",
+          "caption": "Oatmilk Gentle Facial Wash",
+          "alt": "Blue facial wash tube on a white plinth beside a glass carton of milk, oats and dried wheat"
+        },
+        {
+          "image": "/images/uploads/harlette-miniature-pool.jpg",
+          "caption": "Miniature beach set",
+          "alt": "Tiny figurines swimming in an open sleeping-mask jar, with a toy beach umbrella and a serum bottle behind"
+        },
+        {
+          "image": "/images/uploads/harlette-flatlay-green.jpg",
+          "caption": "Flat lay on green",
+          "alt": "Top-down flat lay of pink and blue skincare products on a bright green surface with pastel flowers and pebbles"
+        },
+        {
+          "image": "/images/uploads/harlette-gift-box.jpg",
+          "caption": "Gift box",
+          "alt": "An open skincare gift box with products, stickers, a desk calendar and a teddy bear on pink fabric"
+        },
+        {
+          "image": "/images/uploads/harlette-flatlay-oats.jpg",
+          "caption": "Flat lay in oats",
+          "alt": "Blue facial wash tubes lying in rolled oats with dried wheat"
+        },
+        {
+          "image": "/images/uploads/harlette-oatmilk-range.jpg",
+          "caption": "Oatmilk range",
+          "alt": "Several oatmilk facial wash tubes, a day cream and a jar arranged in oats with a glass milk carton"
+        },
+        {
+          "image": "/images/uploads/harlette-oatmilk-texture.jpg",
+          "caption": "Product and texture",
+          "alt": "Blue facial wash tube with a swatch of the product on a white plinth, surrounded by oats and wheat"
+        },
+        {
+          "image": "/images/uploads/harlette-lineup-sunlight.jpg",
+          "caption": "Line-up in sunlight",
+          "alt": "Skincare line-up on white plinths in warm sunlight with flowers on a marble table"
+        },
+        {
+          "image": "/images/uploads/harlette-gift-box-detail.jpg",
+          "caption": "Gift box detail",
+          "alt": "Close view of the gift box with boxed products, a toner, serum and day cream in front"
+        },
+        {
+          "image": "/images/uploads/harlette-oatmilk-detail.jpg",
+          "caption": "Product detail",
+          "alt": "Close-up of the facial wash cap beside a white dish with oats and dried wheat"
+        }
+      ]
     },
     {
-      "image": "/images/uploads/harlette-oatmilk-texture.jpg",
-      "caption": "Product and texture · Harlette · 2021",
-      "alt": "Blue Oatmilk Gentle Facial Wash tube with a swatch of the product on a white plinth, surrounded by oats and wheat"
-    },
-    {
-      "image": "/images/uploads/harlette-oatmilk-detail.jpg",
-      "caption": "Product detail · Harlette · 2021",
-      "alt": "Close-up of the facial wash cap beside a white dish with oats and dried wheat"
+      "title": "Tana Toraja · Editorial, 2021",
+      "text": "Personal series from the highlands of South Sulawesi: the buffalo market, carved tongkonan houses, burial sites and the rice fields in between.",
+      "items": [
+        {
+          "image": "/images/uploads/toraja-tongkonan.jpg",
+          "caption": "Tongkonan",
+          "alt": "Front of a carved Toraja tongkonan house with a central post stacked with buffalo horns"
+        },
+        {
+          "image": "/images/uploads/toraja-albino-buffalo.jpg",
+          "caption": "Tedong bule, the albino buffalo",
+          "alt": "Low-angle close-up of a pale pink albino buffalo held by a blue nose rope under a cloudy sky"
+        },
+        {
+          "image": "/images/uploads/toraja-rice-terraces.jpg",
+          "caption": "Home through the rice fields",
+          "alt": "Two people carrying firewood and greens on their heads along a path through bright green rice fields below a forest"
+        },
+        {
+          "image": "/images/uploads/toraja-buffalo-pair.jpg",
+          "caption": "Side by side at the buffalo market",
+          "alt": "Two young water buffalo with blue ropes and green nose rings standing side by side on paving stones"
+        },
+        {
+          "image": "/images/uploads/toraja-horn-column.jpg",
+          "caption": "Horns of past ceremonies",
+          "alt": "Detail of buffalo horns stacked up a carved and painted tongkonan post"
+        },
+        {
+          "image": "/images/uploads/toraja-skulls.jpg",
+          "caption": "Ancestors at the cliff",
+          "alt": "Rows of old human skulls resting on a wooden ledge against a limestone cliff"
+        },
+        {
+          "image": "/images/uploads/toraja-buffalo-market.jpg",
+          "caption": "Market morning",
+          "alt": "Water buffalo standing on a wet paved yard in front of red-roofed market stalls, framed by trees"
+        },
+        {
+          "image": "/images/uploads/toraja-black-buffalo.jpg",
+          "caption": "Waiting for a buyer",
+          "alt": "Black water buffalo with long curved horns and a yellow nose ring, held on a rope"
+        },
+        {
+          "image": "/images/uploads/toraja-village-road.jpg",
+          "caption": "Road to the village",
+          "alt": "A concrete path through green rice fields leading to a village church, with a parked scooter and power lines"
+        },
+        {
+          "image": "/images/uploads/toraja-albino-buffalo-2.jpg",
+          "caption": "Tedong bule",
+          "alt": "Albino buffalo licking its nose, tied with a blue rope under a net of ropes"
+        },
+        {
+          "image": "/images/uploads/toraja-jawbones.jpg",
+          "caption": "Jawbones",
+          "alt": "Rows of weathered animal jawbones tied to wooden beams"
+        },
+        {
+          "image": "/images/uploads/toraja-rooster.jpg",
+          "caption": "Market rooster",
+          "alt": "A rooster looking out from a wooden cage at a market, with a man crouching in the background"
+        }
+      ]
     }
   ]
 }
