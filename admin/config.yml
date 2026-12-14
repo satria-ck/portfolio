@@ -107,10 +107,12 @@ collections:
             label: Photo series
             widget: list
             summary: "{{fields.title}}"
-            hint: "Each series is a group of photos with its own title. The first 6 photos show straight away; visitors can open the rest."
+            hint: "Each series is a group of photos with its own title. Highlight shows the photos on the page; Album shows one thumbnail that opens all photos."
             fields:
               - { name: title, label: Series title, widget: string }
               - { name: text, label: Short introduction, widget: text, required: false }
+              - { name: layout, label: Display, widget: select, required: false, default: "highlight", options: [{ label: "Highlight (photos on the page)", value: "highlight" }, { label: "Album (one thumbnail, opens on click)", value: "album" }] }
+              - { name: cover, label: Album thumbnail (optional), widget: image, required: false, hint: "Only for Album. Leave empty to use the first photo." }
               - name: items
                 label: Photos
                 widget: list
@@ -137,6 +139,7 @@ collections:
               - { name: link, label: Link (Instagram, Behance), widget: string, required: false }
               - { name: image, label: Cover (4:5), widget: image, required: false }
               - { name: meta, label: Small detail, widget: string, required: false, hint: "e.g. 12 covers · Instagram carousel" }
+              - { name: layout, label: Display, widget: select, required: false, default: "highlight", hint: "Only used when the project has a gallery", options: [{ label: "Highlight (gallery on the page)", value: "highlight" }, { label: "Album (one thumbnail, opens on click)", value: "album" }] }
               - name: gallery
                 label: Gallery (optional)
                 widget: list

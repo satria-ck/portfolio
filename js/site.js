@@ -238,38 +238,40 @@
     series = series.filter(function (g) { return g.items && g.items.some(function (p) { return p.image; }); });
     if (series.length) {
       var SHOW = 6;
-      parts.push(
-        '<section id="photography" class="photo-band"><div class="wrap section">' + head(photos.title, photos.note) +
-          series.map(function (g, gi) {
-            var shots = g.items.filter(function (p) { return p.image; });
-            var show = shots.length <= SHOW + 2 ? shots.length : SHOW;
-            var extra = shots.length - show;
-            return (
-              '<div class="photo-series">' +
-              (g.title ? '<div class="series-head" data-reveal><h3>' + esc(g.title) + "</h3>" + (g.text ? "<p>" + esc(g.text) + "</p>" : "") + "</div>" : "") +
-              '<div class="gallery" data-lb id="gallery-' + gi + '">' +
-              shots.map(function (p, i) {
-                return (
-                  '<figure class="shot' + (i >= show ? " is-more" : "") + '"' + (i < show ? " data-reveal" : "") + ">" +
-                  '<img src="' + esc(p.image) + '" alt="' + esc(p.alt || p.caption || "") + '" loading="lazy" onerror="this.parentNode.remove()">' +
-                  (p.caption ? "<figcaption>" + esc(p.caption) + "</figcaption>" : "") +
-                  "</figure>"
-                );
-              }).join("") +
-              "</div>" +
-              (extra > 0 ? '<button type="button" class="btn btn-ghost show-more" aria-controls="gallery-' + gi + '" aria-expanded="false" data-more="' + extra + '">Show ' + extra + " more photos</button>" : "") +
-              "</div>"
-            );
-          }).join("") +
-        "</div></section>"
-      );
+      var out = [], albums = [];
+      function flushAlbums() {
+        if (albums.length) out.push('<div class="album-grid">' + albums.join("") + "</div>");
+        albums = [];
+      }
+      series.forEach(function (g, gi) {
+        var shots = g.items.filter(function (p) { return p.image; });
+        if (g.layout === "album") {
+          albums.push(albumCard("photo-" + gi, g.title, g.text, shots, g.cover, shots.length + (shots.length === 1 ? " photo" : " photos"), "", "See all photos"));
+          return;
+        }
+        flushAlbums();
+        var show = shots.length <= SHOW + 2 ? shots.length : SHOW;
+        var extra = shots.length - show;
+        out.push(
+          '<div class="photo-series">' +
+          (g.title ? '<div class="series-head" data-reveal><h3>' + esc(g.title) + "</h3>" + (g.text ? "<p>" + esc(g.text) + "</p>" : "") + "</div>" : "") +
+          '<div class="gallery" data-lb id="gallery-' + gi + '">' +
+          shots.map(function (p, i) { return shotHtml(p, i >= show ? " is-more" : "", i < show); }).join("") +
+          "</div>" +
+          (extra > 0 ? '<button type="button" class="btn btn-ghost show-more" aria-controls="gallery-' + gi + '" aria-expanded="false" data-more="' + extra + '">Show ' + extra + " more photos</button>" : "") +
+          "</div>"
+        );
+      });
+      flushAlbums();
+      parts.push('<section id="photography" class="photo-band"><div class="wrap section">' + head(photos.title, photos.note) + out.join("") + "</div></section>");
     }
 
     // Design
     var designs = design.items || [];
     if (designs.length) {
       var cards = designs.filter(function (d) { return !(d.gallery && d.gallery.length); });
-      var projects = designs.filter(function (d) { return d.gallery && d.gallery.length; });
+      var projects = designs.filter(function (d) { return d.gallery && d.gallery.length && d.layout !== "album"; });
+      var designAlbums = designs.filter(function (d) { return d.gallery && d.gallery.length && d.layout === "album"; });
       parts.push(
         '<section id="design" class="wrap section">' + head(design.title, design.note) +
           projects.map(function (d) {
@@ -293,6 +295,14 @@
               "</div></div>"
             );
           }).join("") +
+          (designAlbums.length
+            ? '<div class="album-grid">' +
+              designAlbums.map(function (d, di) {
+                var shots = d.gallery.filter(function (g) { return g.image; });
+                return albumCard("design-" + di, d.title, d.description, shots, d.image, d.meta || shots.length + " images", safeUrl(d.link), "See the project");
+              }).join("") +
+              "</div>"
+            : "") +
           (cards.length
             ? '<div class="grid-design">' +
               cards.map(function (d) {
@@ -393,6 +403,7 @@
     document.getElementById("main").innerHTML = parts.join("\n");
     document.getElementById("footer").textContent = site.footer || "";
     setupMotion();
+    setupAlbums();
     setupLightbox();
 
     // Jump to the section in the address bar, now that it exists.
@@ -404,6 +415,62 @@
 
 
   // ---------- Motion: scroll reveals, count-up numbers, hero parallax ----------
+  function shotHtml(p, cls, reveal) {
+    return (
+      '<figure class="shot' + (cls || "") + '"' + (reveal ? " data-reveal" : "") + ">" +
+      '<img src="' + esc(p.image) + '" alt="' + esc(p.alt || p.caption || "") + '" loading="lazy" onerror="this.parentNode.remove()">' +
+      (p.caption ? "<figcaption>" + esc(p.caption) + "</figcaption>" : "") +
+      "</figure>"
+    );
+  }
+
+  function albumCard(id, title, text, shots, cover, count, link, cta) {
+    var first = String(cover || "").trim() || (shots[0] && shots[0].image) || "";
+    var alt = (shots[0] && (shots[0].alt || shots[0].caption)) || title;
+    return (
+      '<button type="button" class="album-card" data-reveal data-album="album-' + id + '" aria-haspopup="dialog">' +
+      '<span class="album-cover"><img src="' + esc(first) + '" alt="' + esc(alt) + '" loading="lazy"></span>' +
+      '<span class="album-info"><span class="album-title">' + esc(title) + '</span><span class="album-count">' + esc(count) + "</span></span>" +
+      '<span class="album-cta">' + esc(cta) + ' <span aria-hidden="true">\u2192</span></span>' +
+      "</button>" +
+      '<div class="album-modal" id="album-' + id + '" role="dialog" aria-modal="true" aria-label="' + esc(title) + '">' +
+      '<div class="album-panel"><button type="button" class="album-close" aria-label="Close">\u00d7</button>' +
+      '<div class="series-head"><h3>' + esc(title) + "</h3>" + (text ? "<p>" + esc(text) + "</p>" : "") + "</div>" +
+      (link ? '<a class="btn btn-ghost album-link" href="' + esc(link) + '"' + external(link) + ">Open link</a>" : "") +
+      '<div class="gallery" data-lb>' + shots.map(function (p) { return shotHtml(p, "", false); }).join("") + "</div>" +
+      "</div></div>"
+    );
+  }
+
+  function setupAlbums() {
+    var last = null;
+    function closeAll() {
+      Array.prototype.forEach.call(document.querySelectorAll(".album-modal.open"), function (m) { m.classList.remove("open"); });
+      document.body.style.overflow = "";
+      if (last && last.focus) last.focus();
+    }
+    Array.prototype.forEach.call(document.querySelectorAll(".album-card"), function (card) {
+      card.addEventListener("click", function () {
+        var m = document.getElementById(card.getAttribute("data-album"));
+        if (!m) return;
+        last = card;
+        m.classList.add("open");
+        m.scrollTop = 0;
+        document.body.style.overflow = "hidden";
+        m.querySelector(".album-close").focus();
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".album-modal"), function (m) {
+      m.addEventListener("click", function (e) {
+        if (e.target === m || e.target.classList.contains("album-close")) closeAll();
+      });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape" || document.querySelector(".lightbox.open")) return;
+      if (document.querySelector(".album-modal.open")) closeAll();
+    });
+  }
+
   function setupLightbox() {
     Array.prototype.forEach.call(document.querySelectorAll(".show-more"), function (btn) {
       btn.addEventListener("click", function () {
@@ -442,7 +509,7 @@
       cap.textContent = fc ? fc.textContent : "";
     }
     function open(i) { last = document.activeElement; list = visible(imgs[i].closest("[data-lb]")); i = list.indexOf(imgs[i]); multi = list.length > 1; box.querySelector(".lb-prev").hidden = !multi; box.querySelector(".lb-next").hidden = !multi; show(i); box.classList.add("open"); document.body.style.overflow = "hidden"; box.querySelector(".lb-close").focus(); }
-    function close() { box.classList.remove("open"); document.body.style.overflow = ""; if (last && last.focus) last.focus(); }
+    function close() { box.classList.remove("open"); document.body.style.overflow = document.querySelector(".album-modal.open") ? "hidden" : ""; if (last && last.focus) last.focus(); }
     imgs.forEach(function (im, i) {
       im.setAttribute("tabindex", "0");
       im.setAttribute("role", "button");
