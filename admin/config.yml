@@ -4,8 +4,8 @@ backend:
   branch: main
 
 locale: en
-site_url: /
-display_url: /
+site_url: https://chriskatili.com
+display_url: https://chriskatili.com
 media_folder: images/uploads
 public_folder: /images/uploads
 
