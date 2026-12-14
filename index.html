@@ -84,6 +84,9 @@ h2.title{font-family:var(--display);font-size:clamp(32px,4vw,44px);line-height:1
 .grid-work{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
 .work{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit}
 .work .media{aspect-ratio:16/9;border-radius:14px;transition:transform .2s ease}
+.work .media.zoom-1 img{transform:scale(1.1)}
+.work .media.zoom-2 img{transform:scale(1.2)}
+.work .media.zoom-3 img{transform:scale(1.33)}
 a.work:hover .media{transform:translateY(-3px)}
 a.work:hover h3{color:var(--accent-text)}
 .work-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}

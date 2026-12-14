@@ -91,8 +91,9 @@ collections:
               - { name: title, label: Title, widget: string }
               - { name: meta, label: Views or detail, widget: string, required: false, hint: "e.g. 3.9M views" }
               - { name: description, label: Description, widget: string, required: false }
-              - { name: link, label: YouTube link, widget: string, required: false, hint: "If you leave the image empty, the YouTube thumbnail is used" }
-              - { name: image, label: Image (16:9), widget: image, required: false }
+              - { name: link, label: YouTube link, widget: string, required: false }
+              - { name: image, label: Custom cover image (optional), widget: image, required: false, hint: "Upload your own 16:9 image, e.g. 1280 x 720 px. Leave empty to use the YouTube thumbnail." }
+              - { name: zoom, label: Zoom to hide black bars, widget: select, required: false, default: "", hint: "Use this if the cover has black bars at the top and bottom", options: [{ label: "None", value: "" }, { label: "Small", value: "small" }, { label: "Medium", value: "medium" }, { label: "Large (cinemascope)", value: "large" }] }
 
       - name: photos
         label: Photography

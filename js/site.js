@@ -205,9 +205,21 @@
         films.map(function (w) {
           var link = safeUrl(w.link);
           var id = youtubeId(link);
-          var img = w.image || (id ? "https://img.youtube.com/vi/" + id + "/hqdefault.jpg" : "");
+          var custom = String(w.image || "").trim();
+          var img = custom || (id ? "https://img.youtube.com/vi/" + id + "/maxresdefault.jpg" : "");
+          var fallback = !custom && id ? "https://img.youtube.com/vi/" + id + "/hqdefault.jpg" : "";
+          var zoom = { small: " zoom-1", medium: " zoom-2", large: " zoom-3" }[w.zoom] || "";
+          var fig =
+            '<figure class="media' + zoom + '">Film still' +
+            (img
+              ? '<img src="' + esc(img) + '" alt="' + esc("Still from " + w.title) + '" loading="lazy" ' +
+                (fallback
+                  ? 'data-fallback="' + esc(fallback) + '" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.removeAttribute(\'data-fallback\')}else{this.remove()}"'
+                  : 'onerror="this.remove()"') + ">"
+              : "") +
+            "</figure>";
           var inner =
-            media("", "Film still", img, "Still from " + w.title) +
+            fig +
             '<div class="work-row"><h3>' + esc(w.title) + "</h3>" +
             (w.meta ? '<span class="views">' + esc(w.meta) + "</span>" : "") + "</div>" +
             (w.description ? "<p>" + esc(w.description) + "</p>" : "");
