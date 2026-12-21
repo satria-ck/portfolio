@@ -234,6 +234,7 @@
     );
 
     // Photography
+    var photoPart = "";
     var series = photos.series || (photos.items ? [{ title: "", text: "", items: photos.items }] : []);
     series = series.filter(function (g) { return g.items && g.items.some(function (p) { return p.image; }); });
     if (series.length) {
@@ -263,7 +264,7 @@
         );
       });
       flushAlbums();
-      parts.push('<section id="photography" class="photo-band"><div class="wrap section">' + head(photos.title, photos.note) + out.join("") + "</div></section>");
+      photoPart = ('<section id="photography" class="photo-band"><div class="wrap section">' + head(photos.title, photos.note) + out.join("") + "</div></section>");
     }
 
     // Design
@@ -320,6 +321,9 @@
         "</section>"
       );
     }
+
+    // Photography goes after Design
+    if (photoPart) parts.push(photoPart);
 
     // About (shows the portrait here when the hero is a video banner)
     parts.push(
