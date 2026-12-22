@@ -128,7 +128,7 @@
     },
     {
       "title": "Kopi Seru · Food and beverage",
-      "text": "Menu and lifestyle photography for a Bandung coffee shop, 2021–2022, plus a menu shoot for Madame Sisca.",
+      "text": "Menu and lifestyle photography for a Bandung coffee shop, 2021–2022, plus menu work for Madame Sisca and Baker Street Bandung.",
       "items": [
         {
           "image": "/images/uploads/kopiseru-toast-espresso.jpg",
@@ -159,13 +159,18 @@
           "image": "/images/uploads/madame-sisca-menu.jpg",
           "caption": "Madame Sisca menu",
           "alt": "Grid of menu photos for Madame Sisca: Indonesian and Western dishes on white plates"
+        },
+        {
+          "image": "/images/uploads/baker-street-menu.jpg",
+          "caption": "Break-fasting menu, Baker Street Bandung",
+          "alt": "Two versions of a Baker Street break-fasting menu, dark and light"
         }
       ],
       "layout": "album"
     },
     {
       "title": "Fashion and street",
-      "text": "Portrait, fashion and street sessions.",
+      "text": "Portrait, fashion and street sessions, including conceptual edits.",
       "items": [
         {
           "image": "/images/uploads/portrait-white-1.jpg",
@@ -181,14 +186,39 @@
           "image": "/images/uploads/street-smoke-1.jpg",
           "caption": "Orange smoke",
           "alt": "A woman in sunglasses and a red corduroy jacket surrounded by orange smoke in an empty lot"
+        },
+        {
+          "image": "/images/uploads/fashion-railway.jpg",
+          "caption": "On the tracks",
+          "alt": "Woman in sunglasses sitting cross-legged on railway tracks"
+        },
+        {
+          "image": "/images/uploads/fashion-feathers.jpg",
+          "caption": "Feathers and sparks",
+          "alt": "Woman walking away with flying hair, black feathers and sparks"
+        },
+        {
+          "image": "/images/uploads/fashion-flannel.jpg",
+          "caption": "Spin",
+          "alt": "Young woman spinning with a flannel shirt tied at her waist"
+        },
+        {
+          "image": "/images/uploads/fashion-white-shirt.jpg",
+          "caption": "White shirt, falling leaves",
+          "alt": "Woman in a white shirt and jeans with leaves falling around her"
         }
       ],
       "layout": "album"
     },
     {
       "title": "On set and on assignment",
-      "text": "Behind the scenes and campaign work: assistant director on the feature film Fall 7 Times, a campaign shoot and an interview series.",
+      "text": "Behind the scenes and campaign work: on set for Everyday Evangelism, assistant director on the feature film Fall 7 Times, the yesHEis Podcast, a church anniversary documentary, a campaign shoot and an interview series.",
       "items": [
+        {
+          "image": "/images/uploads/bts-everyday-evangelism.jpg",
+          "caption": "Monitoring the shot, Everyday Evangelism (2025)",
+          "alt": "Crew watching a monitor on set"
+        },
         {
           "image": "/images/uploads/bts-fall7times-1.jpg",
           "caption": "Assistant director on set, Fall 7 Times (2020)",
@@ -208,6 +238,16 @@
           "image": "/images/uploads/interview-super.jpg",
           "caption": "Interview series: Super (2019)",
           "alt": "Eight people in black and white seated in a row under a neon SUPER title on a purple background"
+        },
+        {
+          "image": "/images/uploads/bts-yesheis-podcast.jpg",
+          "caption": "yesHEis Podcast set",
+          "alt": "Four hosts laughing around a table on the yesHEis podcast set"
+        },
+        {
+          "image": "/images/uploads/still-pmpi-50th.jpg",
+          "caption": "Still from the PMPI 50th anniversary documentary, GII",
+          "alt": "A pastor laying his hand on a man's head during a church service"
         }
       ],
       "layout": "album"
